@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use Say Sans in your work, please cite it like this."
+type: software
+title: "Say Sans"
+abstract: "A free font that shows you how to pronounce English words as you read."
+authors:
+  - given-names: "Adam"
+    family-names: "Miribyan"
+    orcid: "https://orcid.org/0009-0009-3786-3399"
+version: "6.1.0"
+date-released: "2026-12-25"
+url: "https://adam.am/saysans/"
+repository-code: "https://github.com/adammiribyan/saysans"
+license:
+  - Apache-2.0
+  - OFL-1.1
