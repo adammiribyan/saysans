@@ -76,5 +76,3 @@ Some words will still have no hints. You can also open an issue and tell me the 
 - The font in `fonts/` is under the [SIL Open Font License 1.1](fonts/OFL.txt). You can use it in personal and paid work.
 - The code is under the [Apache License 2.0](LICENSE).
 - The data in `data/cmudict` and `data/homographs` has its own licenses, in those folders. [CREDITS.txt](CREDITS.txt) has the full notices.
-
-Copyright 2026 Adam Miribyan.
