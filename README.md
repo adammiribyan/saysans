@@ -9,7 +9,7 @@ Say Sans is a free font that shows you how to pronounce English words as you rea
 
 Red letters show the sound. Gray letters are silent. Stress the part in bold. The hints use English spellings like "ee" and "oo", not the phonetic alphabet (IPA). Try it at [adam.am/saysans](https://adam.am/saysans/).
 
-This early version uses General American pronunciation. The hint for "cough" is "aw", as in "saw".
+This is an early version. It uses General American pronunciation.
 
 ## Use it
 
