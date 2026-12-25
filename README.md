@@ -9,7 +9,7 @@ Say Sans is a free font that shows you how to pronounce English words as you rea
 
 Red letters show the sound. Gray letters are silent. Stress the part in bold. The hints use English spellings like "ee" and "oo", not the phonetic alphabet (IPA). Try it at [adam.am/saysans](https://adam.am/saysans/).
 
-This is an early version. It uses General American pronunciation, so the hint for "cough" is "aw".
+This early version uses General American pronunciation. The hint for "cough" is "aw", as in "saw".
 
 ## Use it
 
@@ -30,11 +30,11 @@ The `HELP` setting controls how many hints you see. At 100 you see all of them. 
 .say { font-variation-settings: "HELP" 60; }
 ```
 
-I've tested the font with the Mac text system and the browser engines in Chrome and Safari. I haven't tested it on Windows, in Word or in Google Docs yet.
+I've tested the font with the text engines in macOS, Chrome and Safari. I haven't tested it on Windows, in Word or in Google Docs yet.
 
 ## How it works
 
-The font adds the hints with the same OpenType rules that other fonts use to join letters. It has no neural net or script, and needs no network. These programs build it:
+The font adds the hints with the same OpenType rules that other fonts use to join letters. There is no neural net in it, and it works offline. These programs build it:
 
 1. `source/words.py` uses the CMU dictionary to match letters to sounds.
 2. `source/learn.py` turns those matches into about 69,000 ordered rules, such as "c before e says s". It checks general rules on words it set aside and turns off the ones that are often wrong. It adds exceptions for common words and tricky spellings.
@@ -66,9 +66,9 @@ Some words will still have no hints. You can also open an issue and tell me the 
 
 ## What it gets wrong
 
-- For words with two pronunciations, it often leaves the choice open. Codex and Gemini wrote 780 test sentences with such words. The font left the choice open in 414, showed the right pronunciation in 363 and the wrong one in 3.
+- For words with two pronunciations, it often doesn't show which one is meant. Codex and Gemini wrote 780 test sentences with such words. The font showed the right pronunciation in 363 and the wrong one in 3. In the other 414 it didn't show which.
 - Rare names and new words may have fewer hints, or none.
-- Hints on two words next to each other can still touch in rare pairs, such as "nuclei Isaiah".
+- In rare cases, hints above neighboring words touch, as in "nuclei Isaiah".
 - I haven't tested it with English learners in a formal study.
 
 ## Licenses

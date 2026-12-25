@@ -8,7 +8,7 @@ On a Mac, double-click SaySans.ttf and choose Install.
 On Windows, right-click SaySans.ttf and choose Install.
 Choose "Say Sans" from your app's font menu, and set the line spacing to about 1.7 to leave room for the hints.
 If your app doesn't support color fonts, the hints may be black or missing.
-I've tested the font with the Mac text system and the browser engines in Chrome and Safari.
+I've tested the font with the text engines in macOS, Chrome and Safari.
 I haven't tested it on Windows, in Word or in Google Docs yet.
 
 ON A WEBSITE
