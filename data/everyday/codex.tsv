@@ -1,0 +1,390 @@
+use	A	Is the dryer still in use?
+use	A	We got a lot of use out of that little wagon.
+use	A	The fee includes use of the pool until checkout.
+use	B	Can I use your charger?
+use	B	Don't use the good towels on the dog.
+use	B	We usually use the back stairs when the elevator's acting up.
+house	A	We passed your old house on the way to the lake.
+house	A	Whose house are we meeting at?
+house	A	The house smelled like toast.
+house	B	The county will house six families in the old rectory.
+house	B	Could we house the visiting players with local families?
+house	B	The shelter can't house any more dogs until the new kennels are ready.
+live	A	Was that last song live?
+live	A	I've never seen her play live.
+live	A	The station cut to a live shot of the empty courthouse steps.
+live	B	Where do your cousins live?
+live	B	We used to live above a bakery.
+live	B	You don't have to live in town to get a library card.
+read	A	Who read you that story last night?
+read	A	I've read the first two chapters.
+read	A	By the time I read her text, she'd already boarded the plane.
+read	B	Will you read this before I send it?
+read	B	She likes to read on the bus.
+read	B	Please read the instructions on the back before opening the package.
+close	A	Don't stand so close.
+close	A	How close are we to the exit?
+close	A	Our seats were close enough to see the sweat on his forehead.
+close	B	Would you close the blinds halfway?
+close	B	The kitchen drawers won't close all the way.
+close	B	Did anyone close the bathroom window before it started raining?
+project	A	The whole project took a weekend.
+project	A	How's your science project coming along?
+project	A	Mina stayed on the project for another month to train her replacement.
+project	B	Can you project the slides onto that wall?
+project	B	Try to project your voice all the way to the last row.
+project	B	City officials project a small surplus for next year.
+record	A	The clinic has no record of my appointment.
+record	A	Is that a new school record?
+record	A	Dad put on a record while we cleared the table.
+record	B	Did you record the game?
+record	B	Please record your mileage at the end of each shift.
+record	B	We're going to record the last verse again after lunch.
+lead	A	The plumber thinks that pipe is made of lead.
+lead	A	Have the windowsills been tested for lead?
+lead	A	My grandfather used to cast fishing sinkers out of scrap lead.
+lead	B	Who'll lead the discussion tomorrow?
+lead	B	Denver took the lead with eight seconds left.
+lead	B	That shortcut will lead you right back to the highway.
+perfect	A	This would be perfect for my sister.
+perfect	A	We had a perfect view of the parade from the dentist's waiting room.
+perfect	A	Is there ever a perfect time to move?
+perfect	B	It took me three summers to perfect that dive.
+perfect	B	She's still trying to perfect her pie crust.
+perfect	B	How did you perfect that little wrist flick?
+present	A	Did you get Max a birthday present?
+present	A	Only five members were present when the vote was taken.
+present	A	Let's stick with the present schedule through June.
+present	B	Please present your ticket at the door.
+present	B	Who's going to present the award?
+present	B	The city will present its revised plan at Monday's meeting.
+lives	A	The fire claimed three lives.
+lives	A	How many lives do I have left?
+lives	A	My parents have worked nights most of their lives.
+lives	B	My sister lives in Queens.
+lives	B	Do you know who lives upstairs?
+lives	B	The guy who fixed our sink lives two doors down from us.
+increase	A	We can't afford another rent increase.
+increase	A	What caused the sudden increase in cancellations?
+increase	A	The clinic reported a small increase in flu cases over the weekend.
+increase	B	Will that increase my monthly payment?
+increase	B	Gradually increase the speed until the mixture thickens.
+increase	B	The bakery plans to increase production before the holidays.
+content	A	Who writes the content for your website?
+content	A	The label doesn't list the caffeine content.
+content	A	Some of the course content has changed since I took it.
+content	B	I'm content with what I have.
+content	B	Would you be content to stay here another year?
+content	B	For once, the kids seemed content to watch the boats go by.
+minute	A	Hang on a minute.
+minute	A	Do you have a minute to look at my resume?
+minute	A	The pasta needs another minute or two.
+minute	B	The jeweler found a minute crack in the stone.
+minute	B	Even minute changes in temperature can throw off the readings.
+minute	B	How did you spot such a minute difference?
+subject	A	Math was my worst subject.
+subject	A	Can we change the subject?
+subject	A	Put your order number in the subject line so we can find it later.
+subject	B	Why subject yourself to that?
+subject	B	I won't subject you to another slideshow of our vacation.
+subject	B	The new rules would subject small businesses to quarterly inspections.
+contract	A	Did you sign the contract?
+contract	A	My contract runs through June.
+contract	A	The board awarded the paving contract to a local firm on Tuesday.
+contract	B	The metal will contract as it cools.
+contract	B	How did so many campers contract the same illness?
+contract	B	We may have to contract out the electrical work.
+impact	A	What impact will this have on bus service?
+impact	A	The windshield shattered on impact.
+impact	A	It's too early to measure the impact of the new policy.
+impact	B	Will the repairs impact my commute?
+impact	B	Late payments can impact your credit score.
+impact	B	We didn't expect the drought to impact apple prices until fall.
+uses	A	We found a dozen uses for those little jars.
+uses	A	What are the most common uses for this fabric?
+uses	A	The city is considering other uses for the vacant school.
+uses	B	My mom still uses a paper calendar.
+uses	B	Does anyone know which pharmacy he uses?
+uses	B	This recipe uses the whole lemon, peel and all.
+learned	A	I learned that the hard way.
+learned	A	Have you learned everyone's name yet?
+learned	A	We only learned about the delay when we got to the airport.
+learned	B	Even the most learned scholars disagreed about the date.
+learned	B	He wrote a learned essay on the origins of jazz.
+learned	B	My uncle was a quiet, learned man who spoke six languages.
+wind	A	The wind took my hat.
+wind	A	Did the wind keep you up too?
+wind	A	By dusk the wind had died down enough for us to eat outside.
+wind	B	I forgot to wind the clock.
+wind	B	Don't wind the cord around the iron while it's hot.
+wind	B	Does the trail wind through the woods or follow the creek?
+separate	A	Could we get separate checks?
+separate	A	The spare key came in a separate envelope.
+separate	A	Keep the wet clothes separate from the dry ones.
+separate	B	How do you separate the yolks from the whites?
+separate	B	I had to separate the dogs.
+separate	B	Only two points separate the top three teams.
+produce	A	We get most of our produce at the farmers market.
+produce	A	Is the produce always this expensive here?
+produce	A	I worked in the produce department all through high school.
+produce	B	Can you produce a receipt?
+produce	B	Both wells still produce oil.
+produce	B	The school hired a local filmmaker to produce a short video for graduation.
+progress	A	Any progress on the leak?
+progress	A	We're finally making some progress.
+progress	A	You can track your child's progress through the school website.
+progress	B	How quickly does the disease progress?
+progress	B	The top two finishers will progress to the next round.
+progress	B	The exercises get harder as you progress through the course.
+transport	A	The shelter arranged transport for the dogs.
+transport	A	Our insurance didn't cover medical transport.
+transport	A	The artwork was damaged during transport from Boston to Chicago.
+transport	B	How are we going to transport the piano?
+transport	B	Use a cooler to transport the samples.
+transport	B	Two buses will transport guests from the hotel to the wedding.
+appropriate	A	Are jeans appropriate for the dinner?
+appropriate	A	That joke wasn't appropriate for a staff meeting.
+appropriate	A	Check the appropriate box on page two.
+appropriate	B	Can the city appropriate private land for a bike path?
+appropriate	B	The company tried to appropriate her designs without paying her.
+appropriate	B	He had a habit of trying to appropriate other people's ideas.
+abuse	A	The report details years of abuse.
+abuse	A	No one should have to put up with that kind of verbal abuse.
+abuse	A	Where do I report suspected animal abuse?
+abuse	B	Don't abuse the privilege.
+abuse	B	A few customers still abuse the return policy.
+abuse	B	Did he ever abuse his power as chairman?
+conflict	A	I have a scheduling conflict.
+conflict	A	Did you ever resolve that conflict with your neighbor?
+conflict	A	The conflict forced thousands of families to leave their homes.
+conflict	B	Does that conflict with your plans?
+conflict	B	Their accounts of the accident conflict in several places.
+conflict	B	I hope the concert doesn't conflict with graduation.
+upset	A	The Wildcats pulled off a huge upset.
+upset	A	Is that the biggest upset in tournament history?
+upset	A	In a stunning upset, the incumbent lost by more than 800 votes.
+upset	B	Are you still upset with me?
+upset	B	I didn't mean to upset anyone.
+upset	B	Spicy foods upset my stomach.
+excuse	A	What's your excuse this time?
+excuse	A	There's no excuse for talking to her like that.
+excuse	A	He needed an excuse to leave the party early.
+excuse	B	Please excuse the mess.
+excuse	B	Can you excuse Sam from practice on Friday?
+excuse	B	Being tired doesn't excuse what you said.
+object	A	A shiny object caught my eye.
+object	A	What's the object of the game?
+object	A	The baby had swallowed a small plastic object.
+object	B	Would you object if I opened a window?
+object	B	I don't object to the price.
+object	B	Several neighbors plan to object to the zoning change at tonight's hearing.
+contest	A	Who won the costume contest?
+contest	A	Entries for the photo contest are due Friday.
+contest	A	She beat me in a staring contest on the train.
+contest	B	Do you plan to contest the ticket?
+contest	B	Neither sister wanted to contest the will.
+contest	B	The union has ten days to contest the decision.
+conduct	A	His conduct was unacceptable.
+conduct	A	Have you read the code of conduct?
+conduct	A	The league fined both players for unsportsmanlike conduct late in the fourth quarter.
+conduct	B	Who'll conduct the orchestra on Friday?
+conduct	B	The board will conduct interviews next week.
+conduct	B	Do all metals conduct electricity?
+suspect	A	Police released a photo of the suspect.
+suspect	A	Those numbers look a little suspect to me.
+suspect	A	Is he still a suspect in the case?
+suspect	B	I suspect she already knows.
+suspect	B	When did you first suspect something was wrong?
+suspect	B	They suspect a faulty heater started the fire.
+document	A	Please sign the attached document.
+document	A	Can you open the document I sent?
+document	A	The original document is in a safe at the bank.
+document	B	Take photos to document the damage.
+document	B	How should I document my hours?
+document	B	She spent a year traveling across the state to document the lives of migrant workers.
+graduate	A	He's a recent college graduate.
+graduate	A	Do graduate students get a discount?
+graduate	A	I met my husband in graduate school.
+graduate	B	When do you graduate?
+graduate	B	I need three more credits to graduate.
+graduate	B	If all goes well, she'll graduate a semester early.
+contrast	A	The contrast was striking.
+contrast	A	Can you turn up the contrast on this monitor?
+contrast	A	In contrast to last winter, we've barely had any snow.
+contrast	B	Compare and contrast the two poems.
+contrast	B	The red shutters contrast nicely with the pale gray siding.
+contrast	B	In her essay, she chose to contrast city life with life on the farm.
+protest	A	The protest ended peacefully.
+protest	A	Are you going to the protest outside city hall?
+protest	A	Two board members resigned in protest over the cuts.
+protest	B	Residents gathered to protest the closure of the only hospital in town.
+protest	B	Did anyone protest the decision?
+protest	B	You can protest your property tax assessment online.
+desert	A	It gets cold in the desert at night.
+desert	A	Have you ever seen the desert in bloom?
+desert	A	Our rental car broke down on a desert highway just outside Phoenix.
+desert	B	You wouldn't desert me now, would you?
+desert	B	Three soldiers tried to desert during the night.
+desert	B	Even his closest friends began to desert him after the trial.
+associate	A	My associate will show you around.
+associate	A	She started as a sales associate at the mall.
+associate	A	Is the associate editor here today?
+associate	B	I always associate that smell with summer camp.
+associate	B	What colors do you associate with fall?
+associate	B	He doesn't associate with that crowd anymore.
+entrance	A	Use the side entrance after six.
+entrance	A	Where's the entrance to the parking garage?
+entrance	A	She made quite an entrance at the reunion.
+entrance	B	The magician seemed to entrance even the adults.
+entrance	B	How does one little puppet entrance a room full of preschoolers?
+entrance	B	I watched a street musician entrance a crowd with just a harmonica.
+refuse	A	The city collects refuse on Tuesdays.
+refuse	A	Keep the lid on the refuse bin.
+refuse	A	The alley behind the building was piled high with refuse.
+refuse	B	I refuse to pay that fee.
+refuse	B	Can a store refuse a return without a receipt?
+refuse	B	The kids flat out refuse to eat mushrooms.
+discount	A	Is there a student discount?
+discount	A	We got a discount for paying in cash.
+discount	A	The discount doesn't apply to sale items.
+discount	B	Will they discount the floor model?
+discount	B	Don't discount the possibility that he's telling the truth.
+discount	B	We usually discount winter coats in February.
+tear	A	A tear ran down his cheek.
+tear	A	She wiped away a tear with the back of her hand.
+tear	A	I didn't shed a single tear.
+tear	B	There's a tear in the screen.
+tear	B	Be careful not to tear the paper.
+tear	B	Did you tear your jeans climbing over that fence?
+bow	A	She tied her hair back with a red bow.
+bow	A	Where's the bow that goes with these arrows?
+bow	A	I can't get this bow to stay tied.
+bow	B	The actors came out for one last bow.
+bow	B	We sat near the bow of the boat.
+bow	B	Please bow your heads.
+invite	A	Did you get my invite?
+invite	A	The meeting invite has the wrong date.
+invite	A	Thanks for the invite, but we'll be out of town that weekend.
+invite	B	Who else should we invite?
+invite	B	Let's invite the neighbors over for dinner.
+invite	B	I didn't invite him.
+estimate	A	The estimate includes parts and labor.
+estimate	A	Could I get a written estimate?
+estimate	A	By my estimate, we have enough paint for one more wall.
+estimate	B	Can you estimate the cost of repairs?
+estimate	B	Police estimate that 500 people attended the rally.
+estimate	B	It's hard to estimate how long the hike will take with kids.
+moderate	A	Keep the oven at a moderate temperature.
+moderate	A	Expect moderate rain through the evening.
+moderate	A	Is there a more moderate candidate in the race?
+moderate	B	Who will moderate tonight's debate?
+moderate	B	Volunteers help moderate the forum.
+moderate	B	Temperatures should moderate later this week.
+export	A	Coffee is the country's biggest export.
+export	A	These trucks are built for export.
+export	A	The new export rules take effect Monday.
+export	B	Can I export my contacts?
+export	B	They export most of the wine they make.
+export	B	Choose which photos you want to export and click Save.
+wound	A	Keep the wound clean and dry.
+wound	A	How deep is the wound?
+wound	A	He was treated for a gunshot wound to the leg.
+wound	B	She wound the scarf twice around her neck.
+wound	B	The road wound past a little white church.
+wound	B	I thought I'd wound the clock last night.
+permit	A	Do I need a permit for a yard sale?
+permit	A	My parking permit expired yesterday.
+permit	A	Display your permit on the dashboard.
+permit	B	We don't permit smoking on the patio.
+permit	B	Will the weather permit us to eat outside?
+permit	B	The judge agreed to permit cameras in the courtroom.
+advocate	A	Ask to speak with a patient advocate.
+advocate	A	He's a longtime advocate for public transit.
+advocate	A	Who was the proposal's strongest advocate?
+advocate	B	Some parents advocate a later start to the school day.
+advocate	B	She taught me how to advocate for myself.
+advocate	B	I don't advocate skipping meals.
+decrease	A	We saw a slight decrease in sales.
+decrease	A	What explains the decrease in traffic?
+decrease	A	The latest figures show a ten percent decrease in car thefts since last year.
+decrease	B	Does the pain decrease when you sit down?
+decrease	B	The number of flights will decrease after Labor Day.
+decrease	B	To decrease the volume, turn the knob to the left.
+alternate	A	We'll need an alternate route.
+alternate	A	My kids stay with me on alternate weekends.
+alternate	A	Did you see the alternate ending?
+alternate	B	We alternate between the two offices.
+alternate	B	For the border, alternate red and white squares.
+alternate	B	Can we alternate who drives?
+import	A	The car was a Japanese import.
+import	A	Are import duties included in the price?
+import	A	For years, the album was only available as an import.
+import	B	Where do they import their coffee from?
+import	B	Click here to import your photos.
+import	B	We used to import all our tile from Italy.
+rebel	A	She was always a bit of a rebel.
+rebel	A	The rebel forces withdrew before dawn.
+rebel	A	A former rebel now leads the government.
+rebel	B	My parents probably expected me to rebel.
+rebel	B	What made the troops rebel against their officers?
+rebel	B	Fans may rebel if ticket prices go up again.
+reject	A	That mug was a factory reject.
+reject	A	I felt like a total reject at lunch.
+reject	A	One tiny scratch made the whole panel a reject.
+reject	B	Why did they reject your application?
+reject	B	The machine will reject bent coins.
+reject	B	The union urged its members to reject the latest offer.
+insult	A	Was that an insult?
+insult	A	I took it as a personal insult.
+insult	A	To add insult to injury, they charged us for parking.
+insult	B	Don't insult my intelligence.
+insult	B	Did I insult your mother?
+insult	B	I didn't want to insult the host by leaving early.
+extract	A	Add a teaspoon of vanilla extract.
+extract	A	Can I substitute almond extract?
+extract	A	The lotion contains green tea extract.
+extract	B	The dentist might have to extract the tooth.
+extract	B	How do I extract the files from this archive?
+extract	B	They use steam to extract the oil from the leaves.
+deliberate	A	That was a deliberate foul.
+deliberate	A	Do you think the omission was deliberate?
+deliberate	A	She spoke in a slow, deliberate voice.
+deliberate	B	The jury will deliberate after lunch.
+deliberate	B	How long did the judges deliberate?
+deliberate	B	The committee went into a closed session to deliberate on the finalists.
+duplicate	A	Can you make me a duplicate key?
+duplicate	A	I think this one's a duplicate.
+duplicate	A	The bank removed the duplicate charge from my account.
+duplicate	B	Try to duplicate the steps that caused the error.
+duplicate	B	I can't duplicate my grandmother's sauce.
+duplicate	B	Did anyone manage to duplicate the results?
+bass	A	Who plays bass on this track?
+bass	A	Turn the bass down a little.
+bass	A	I used to sing bass in the church choir.
+bass	B	We caught a bass off the dock.
+bass	B	Is the striped bass still on the menu?
+bass	B	Dad spent all morning fishing for bass.
+row	A	We sat in the back row.
+row	A	Can you row us out to the island?
+row	A	Plant a row of beans along the fence.
+row	B	The neighbors had a loud row over a parking space.
+row	B	I could hear the couple upstairs having another row.
+row	B	What started the row between the coach and the referee?
+sow	A	When should I sow the peas?
+sow	A	Wait until the soil warms up before you sow the beans.
+sow	A	We usually sow rye in the fall.
+sow	B	The sow had nine piglets overnight.
+sow	B	Did you feed the sow yet?
+sow	B	Keep the dog away from the sow and her litter.
+dove	A	A dove landed on the railing.
+dove	A	Was that a dove I heard?
+dove	A	She wore a silver pendant shaped like a dove.
+dove	B	The goalie dove to his left.
+dove	B	Who dove in after the dog?
+dove	B	We dove off the old pier every summer until the town tore it down.
+polish	A	I spilled nail polish on the rug.
+polish	A	Can you polish these shoes by Friday?
+polish	A	The table could use a little polish.
+polish	B	My grandparents spoke Polish at home.
+polish	B	Have you tried the new Polish bakery?
+polish	B	We had Polish sausage and potatoes for dinner.

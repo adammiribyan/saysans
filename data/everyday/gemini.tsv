@@ -1,0 +1,390 @@
+use	A	The pool is closed for private use until noon.
+use	A	Heavy use wore a thin spot right through the hallway rug.
+use	A	Is this conference room open for student use after five?
+use	B	Don't use bleach on dark towels.
+use	B	Which app do you use for splitting dinner bills with friends?
+use	B	If your battery is low, you can use the spare charger sitting on my desk.
+house	A	Leave the spare key at my sister's house.
+house	A	Our old house stays chilly in January until the radiator finally kicks on.
+house	A	Did they paint the house gray?
+house	B	The new dorm will house four hundred freshmen starting this August.
+house	B	Can the shelter house any more dogs over the holiday weekend?
+house	B	That brick building on Oak Street used to house three families.
+live	A	Is the game on live tonight?
+live	A	Never touch a live wire.
+live	A	They hired a live jazz quartet to play during dinner on the patio.
+live	B	We live two blocks north of the subway station.
+live	B	Where did your parents live before moving to Ohio?
+live	B	I could never live in an apartment that doesn't allow pets or have laundry on site.
+read	A	Have you read the updated schedule yet?
+read	A	She read his text twice before putting her phone back in her coat pocket.
+read	A	I read the entire inspection report on the flight back to Chicago yesterday.
+read	B	Will you read this?
+read	B	Please read the safety notice on the back of the box before plugging the heater in.
+read	B	Do not read ahead until we finish discussing chapter four in class tomorrow.
+close	A	That was way too close.
+close	A	Is the neighborhood pharmacy close enough for us to walk there before dinner?
+close	A	Stand close to the window so the camera gets better light.
+close	B	Close the back gate.
+close	B	What time does the bakery close on Sundays?
+close	B	Don't forget to close all the upstairs windows if it looks like rain before you leave.
+project	A	Have you finished your science project yet?
+project	A	After three weeks of rain delayed the paving crew, the bridge project is finally back on track.
+project	A	This bathroom remodel turned into a much bigger project than we expected.
+project	B	Analysts project slower home sales through the winter.
+project	B	Speak up and project your voice to the back row.
+project	B	We do not project any major frost across the valley for the rest of April.
+record	A	She broke the school record in the mile.
+record	A	There is no record of your payment in our billing system yet.
+record	A	Did you keep a record of your mileage for the tax deduction?
+record	B	Press the red button to record a message.
+record	B	Please do not record the concert on your phone.
+record	B	We need to record every travel receipt in the spreadsheet before Friday at five.
+lead	A	The lab tested our tap water for lead.
+lead	A	Older homes built before 1978 in this neighborhood sometimes still have lead pipes.
+lead	A	Does the home inspector check the porch railing for lead?
+lead	B	Who will lead the onboarding session tomorrow morning?
+lead	B	Our team held a narrow lead until the final two minutes of the game.
+lead	B	Follow the blue overhead signs that lead straight to baggage claim.
+perfect	A	Saturday looks like perfect weather for a hike.
+perfect	A	Nobody expects your first draft to be perfect.
+perfect	A	Is this square pan the perfect size for fudgy brownies?
+perfect	B	It took her three winters to perfect that sourdough crust.
+perfect	B	The engineering team wants to perfect the checkout flow before launching the new app.
+perfect	B	We don't have enough time to perfect every slide.
+present	A	Did you wrap his birthday present yet?
+present	A	All board members were present for the final vote.
+present	A	At the present pace, we will run out of packing tape before noon.
+present	B	Please present your boarding pass at the gate.
+present	B	Who is going to present the quarterly sales numbers to the directors on Monday?
+present	B	They will not present the revised zoning plan until next month.
+lives	A	Seat belts save thousands of lives every year.
+lives	A	Moving abroad changed their lives more than anyone in the family expected.
+lives	A	How many lives do you have left on this level?
+lives	B	He lives downtown now.
+lives	B	Nobody in the building seems to know who lives in the corner apartment.
+lives	B	My roommate practically lives on iced coffee and peanut butter toast during finals week.
+increase	A	Renters saw a sharp increase in heating bills this winter.
+increase	A	Was there any increase in foot traffic after the sidewalk sign went up?
+increase	A	A slight increase in oven heat will brown the crust faster.
+increase	B	Do not increase the dose without asking your doctor first.
+increase	B	City officials plan to increase bus service along the downtown corridor during rush hour.
+increase	B	How can we increase voter turnout for the local school board election?
+content	A	Check the sodium content on the soup can.
+content	A	Is the course content changing for the fall semester?
+content	A	Our moderation queue filters out spam content automatically before anyone sees it.
+content	B	He looked perfectly content sitting on the porch all afternoon.
+content	B	I am not content with a partial refund after waiting six weeks for delivery.
+content	B	The cat seems content curled up next to the radiator.
+minute	A	Please wait a minute.
+minute	A	Stir constantly for one minute until the butter melts and the garlic turns fragrant.
+minute	A	Can you hold on for just a minute while I grab a pen?
+minute	B	The water test detected only minute traces of chlorine.
+minute	B	Even a minute crack in the rubber gasket can let moisture seep behind the tile.
+minute	B	She spotted a minute difference between the two cream paint swatches.
+subject	A	Include your order number in the subject line.
+subject	A	All menu prices are subject to change without notice.
+subject	A	What was your favorite subject in middle school?
+subject	B	Do not subject this glassware to sudden temperature changes.
+subject	B	Why would you subject the whole team to another two-hour status call?
+subject	B	Manufacturers subject every bike helmet to drop testing before it reaches store shelves.
+contract	A	Read every page before signing the contract.
+contract	A	Our office cleaning contract expires at the end of May.
+contract	A	Did the vendor email back the signed contract yet?
+contract	B	Metals expand in heat and contract as they cool.
+contract	B	How did he contract pneumonia in the middle of July?
+contract	B	Your pupils contract automatically when you step out of a dark theater into bright sunlight.
+impact	A	The windshield cracked on impact.
+impact	A	That late spring freeze had a devastating impact on local peach orchards.
+impact	A	How big an impact will the bridge detour have on morning deliveries?
+impact	B	Will the lane closure impact the morning commute?
+impact	B	Higher jet fuel costs directly impact holiday airfare.
+impact	B	Don't let one rough quiz impact your confidence for the midterm.
+uses	A	Baking soda has dozens of everyday household uses.
+uses	A	This transit pass is valid for five uses.
+uses	A	What are some good uses for leftover buttermilk?
+uses	B	The corner bakery uses real butter in every croissant.
+uses	B	Who uses the upstairs conference room on Tuesday mornings?
+uses	B	My laptop uses way too much battery whenever I join a long video call.
+learned	A	I learned to drive on an old manual pickup truck.
+learned	A	She learned conversational Spanish during her semester abroad in Seville.
+learned	A	We only learned about the flight cancellation after reaching the gate.
+learned	B	A learned professor stepped up to the podium and adjusted his glasses.
+learned	B	The quarterly journal is published by a learned society based in Boston.
+learned	B	The museum invited a learned historian to introduce the medieval manuscript exhibit.
+wind	A	The wind blew our recycling bin halfway down the block last night.
+wind	A	Is the wind too strong for the ferry today?
+wind	A	Don't set up the camp stove directly in the wind.
+wind	B	Remember to wind the hall clock every Sunday night.
+wind	B	Narrow mountain roads wind all the way up to the lookout tower.
+wind	B	Do not wind the power cord tightly around the hot iron.
+separate	A	We need separate checks.
+separate	A	Please place all travel receipts in a separate envelope before turning in your form.
+separate	A	Do the kids have separate bedrooms in the new house?
+separate	B	Always separate white clothes from darks before starting the wash.
+separate	B	Carefully separate the egg yolks from the whites over a clean bowl.
+separate	B	Can we separate the urgent customer tickets from the general backlog?
+produce	A	Wash all fresh produce under cold running water before slicing.
+produce	A	The corner grocer carries much better produce than the big supermarket chains.
+produce	A	Where do you usually buy organic produce around here?
+produce	B	How many units can the Ohio plant produce per shift?
+produce	B	Do not produce extra handouts unless someone asks for them.
+produce	B	After a dry summer, the vineyard will produce a noticeably smaller harvest this fall.
+progress	A	We made real progress on the attic cleanup today.
+progress	A	Is there any progress on the kitchen remodel?
+progress	A	Send me a quick email with your progress before you sign off for the weekend.
+progress	B	Symptoms usually progress slowly over several weeks.
+progress	B	Students must pass the placement test to progress to level two.
+progress	B	The labor talks did not progress past the opening round of proposals.
+transport	A	Public transport stops running after midnight on weeknights.
+transport	A	Arrange refrigerated transport for the floral delivery on Thursday morning.
+transport	A	Is rail transport cheaper than trucking for bulk grain?
+transport	B	Heavy dump trucks transport gravel from the quarry along Route 9 all morning.
+transport	B	How will we transport all those folding chairs to the park?
+transport	B	Do not transport propane tanks inside a closed car trunk.
+appropriate	A	Wear appropriate footwear on the muddy trail.
+appropriate	A	That remark was not appropriate during a client dinner.
+appropriate	A	What is an appropriate tip for furniture delivery crews?
+appropriate	B	City council voted last night to appropriate two million dollars for repairing the storm drains.
+appropriate	B	The state cannot appropriate private farmland without paying fair market value.
+appropriate	B	Critics accused the fashion label of trying to appropriate traditional woven patterns.
+abuse	A	Report any suspected abuse to the hotline right away.
+abuse	A	Those leather work boots survived five years of daily abuse.
+abuse	A	Does the store policy cover verbal abuse from customers?
+abuse	B	Staff who abuse the employee discount will lose their privileges.
+abuse	B	Don't abuse the emergency exit just to shave two minutes off your walk.
+abuse	B	Company executives promised never to abuse customer location data for targeted ads.
+conflict	A	If you have a scheduling conflict with Thursday's review, please email Maria before noon.
+conflict	A	The two department heads settled their conflict without calling HR.
+conflict	A	Is there a conflict between your dentist appointment and lunch?
+conflict	B	Your travel dates conflict with the annual board retreat.
+conflict	B	Those two witness accounts conflict on almost every major detail.
+conflict	B	Make sure the updated handbook does not conflict with state labor law.
+upset	A	The unseeded rookie pulled off a stunning upset.
+upset	A	Was last night's upset the biggest in tournament history?
+upset	A	Nobody in the stands expected an upset like that in the opening round.
+upset	B	Don't upset the dog.
+upset	B	Are you still upset about missing the earlier train?
+upset	B	One careless remark from the broker could upset the entire real estate deal.
+excuse	A	Heavy traffic is not a valid excuse for missing the client call.
+excuse	A	That sounds like a pretty flimsy excuse.
+excuse	A	Did he even offer an excuse for skipping rehearsal?
+excuse	B	Please excuse the dust while we repaint the lobby.
+excuse	B	Will the school nurse excuse Mia from gym class today?
+excuse	B	Nothing can excuse speaking to the reception staff like that.
+object	A	Do not pack any sharp object in your carry-on bag.
+object	A	What is that shiny object wedged under the couch cushion?
+object	A	The museum displays each fragile object behind climate-controlled glass.
+object	B	Several neighbors plan to object to the proposed zoning change at tonight's hearing.
+object	B	Does anyone object if we move the design review to Friday afternoon?
+object	B	I don't object to weekend overtime when we get a few days of notice.
+contest	A	Our office chili contest starts at noon in the second-floor break room.
+contest	A	Did you enter the library photo contest this year?
+contest	A	The regional spelling contest lasted nearly four hours.
+contest	B	He decided to contest the parking ticket in traffic court.
+contest	B	Will the heirs contest the will?
+contest	B	Neither coach chose to contest the referee's final call.
+conduct	A	All camp volunteers must sign the code of conduct.
+conduct	A	His conduct during the panel interview raised serious concerns among the team.
+conduct	A	Is that kind of conduct tolerated on the construction site?
+conduct	B	The independent lab will conduct battery safety tests next month.
+conduct	B	Who is going to conduct the youth orchestra tonight?
+conduct	B	Copper wires conduct heat and electricity far better than steel.
+suspect	A	Police questioned a suspect near the downtown train station.
+suspect	A	Those discounted concert tickets look pretty suspect to me.
+suspect	A	Did the witness recognize the suspect from the lineup?
+suspect	B	I suspect the car battery is completely dead.
+suspect	B	Why do you suspect a slow leak behind the dishwasher?
+suspect	B	We didn't suspect anything was wrong with the furnace until the thermostat dropped ten degrees.
+document	A	Attach the signed document to your reply.
+document	A	Where did you save the updated budget document?
+document	A	This legal document requires a notary stamp and two witness signatures at the bottom.
+document	B	Take clear photos to document any scratches before driving the rental car off the lot.
+document	B	Did the night nurse document his temperature at midnight?
+document	B	Always document firewall changes in the shared maintenance log.
+graduate	A	She is a recent graduate of the culinary institute.
+graduate	A	Are you applying to graduate school this fall?
+graduate	A	Every graduate receives four guest tickets for the outdoor commencement ceremony.
+graduate	B	My cousin will graduate from nursing school in May.
+graduate	B	Did you graduate before the new science wing opened?
+graduate	B	He still needs six more lab credits to graduate on time.
+contrast	A	Turn up the screen contrast for better visibility outdoors.
+contrast	A	The contrast between the quiet side street and the busy avenue was striking.
+contrast	A	Squeeze fresh lime over the tacos for a bright contrast in flavor.
+contrast	B	The midterm essay asks you to contrast two municipal housing policies.
+contrast	B	Warm brass handles contrast nicely with the matte navy cabinets.
+contrast	B	How do current emergency room wait times contrast with last winter's figures?
+protest	A	The peaceful protest blocked two northbound lanes along Main Street.
+protest	A	She filed a formal protest over the gymnastics scoring error.
+protest	A	Did the protest draw a big crowd outside city hall?
+protest	B	Warehouse workers gathered outside headquarters to protest the benefit cuts.
+protest	B	Why did nobody protest when the airport parking fee doubled?
+protest	B	You can protest all you want, but the midnight curfew stays in place.
+desert	A	Temperatures in the desert drop sharply after sunset.
+desert	A	Never drive across the desert without carrying extra drinking water.
+desert	A	How far is the campground from the edge of the desert?
+desert	B	Do not desert your post until the relief guard arrives.
+desert	B	Why did so many fans desert the stadium before the fourth quarter even started?
+desert	B	He swore he would never desert his teammates during a losing streak.
+associate	A	Ask a store associate if you need another shoe size.
+associate	A	She was promoted to associate editor at the magazine last spring.
+associate	A	An old business associate recommended this tax accountant to us.
+associate	B	Most people associate the smell of cinnamon with the winter holidays.
+associate	B	Don't associate my name with that office rumor.
+associate	B	What childhood memories do you associate with that old song?
+entrance	A	Keep the entrance clear.
+entrance	A	Meet me outside the north entrance five minutes before the show starts.
+entrance	A	Is there a wheelchair ramp near the main entrance?
+entrance	B	The magician's card tricks never fail to entrance the kids at birthday parties.
+entrance	B	Her solo violin piece seemed to entrance the entire auditorium.
+entrance	B	Those glowing jellyfish tanks always entrance visitors at the city aquarium.
+refuse	A	Place all household refuse in tied bags before Tuesday pickup.
+refuse	A	The barge hauls municipal refuse downriver to the transfer station.
+refuse	A	Do not dump yard refuse into the storm drain.
+refuse	B	I refuse to pay forty dollars for airport garage parking.
+refuse	B	Why did the landlord refuse to bleed the upstairs radiator?
+refuse	B	Under state law, the store cannot refuse a refund on a defective appliance.
+discount	A	Show your student ID for a ten percent discount.
+discount	A	Is there any discount for paying the full annual membership upfront?
+discount	A	The promo code applies the discount automatically at checkout.
+discount	B	Don't discount the chance of freezing rain overnight.
+discount	B	We shouldn't discount her feedback just because she joined the team last month.
+discount	B	Why did the board discount the structural engineer's warning about the roof?
+tear	A	A single tear rolled down her cheek during the toast.
+tear	A	He didn't shed a tear at the end of the movie.
+tear	A	She wiped away a tear before turning back toward the boarding gate.
+tear	B	Be careful not to tear the tissue paper.
+tear	B	There is a small tear along the jacket's left sleeve.
+tear	B	Did you tear a muscle during last night's soccer match?
+bow	A	Tie the ribbon into a neat bow on top of the box.
+bow	A	The bow came undone on her left running shoe.
+bow	A	Did he forget his bow at the archery range again?
+bow	B	Remember to bow when the audience starts clapping.
+bow	B	Cold waves splashed right over the bow as the ferry cleared the breakwater.
+bow	B	Company leaders refused to bow to pressure from outside investors.
+invite	A	Did you get the calendar invite for Thursday's budget review?
+invite	A	Thanks so much for the dinner invite!
+invite	A	I never saw a wedding invite in our mailbox.
+invite	B	Who should we invite to the housewarming party?
+invite	B	Don't forget to invite your neighbors from down the hall.
+invite	B	The hiring panel plans to invite three finalists back for on-site interviews next week.
+estimate	A	The plumber emailed a written estimate this morning.
+estimate	A	Can you give me a rough estimate of the international shipping cost?
+estimate	A	Before signing anything, ask the roofer for an itemized estimate covering materials and labor.
+estimate	B	Highway engineers estimate the tunnel repairs will take four months to complete.
+estimate	B	How much wall paint do you estimate we need for two coats?
+estimate	B	We didn't estimate enough time for the holiday security line at the airport.
+moderate	A	Expect moderate traffic along the interstate through noon.
+moderate	A	Simmer the sauce over moderate heat so the cream doesn't scorch.
+moderate	A	Is the ridge loop rated easy or moderate for beginners?
+moderate	B	Who will moderate the mayoral debate at the high school tonight?
+moderate	B	Try to moderate your caffeine intake after two in the afternoon.
+moderate	B	Organizers asked a local journalist to moderate the housing panel.
+export	A	Coffee remains the country's largest agricultural export.
+export	A	Wait until the video export finishes before closing your browser tab.
+export	A	Did the sudden port strike halt every grain export?
+export	B	Washington orchards export crisp apples to grocery chains across Asia.
+export	B	Can I export this spreadsheet as a PDF?
+export	B	They do not export raw cedar lumber without a federal permit.
+wound	A	Clean the wound with mild soap and lukewarm water.
+wound	A	How long will the surgical wound take to heal completely?
+wound	A	Keep the gauze dry so the wound stays free of infection.
+wound	B	She wound the wool scarf twice around her neck before stepping outside.
+wound	B	The dirt trail wound steeply through the tall pines above the creek.
+wound	B	He wound the orange extension cord neatly over his elbow.
+permit	A	You need a resident permit to park on this street overnight.
+permit	A	Did the city clerk approve your deck building permit yet?
+permit	A	Keep your state fishing permit tucked inside your tackle box.
+permit	B	The art museum does not permit flash photography in any gallery.
+permit	B	Will the weather permit us to serve dinner on the patio?
+permit	B	Neighborhood rules permit a backyard fence up to six feet high.
+advocate	A	She has been a tireless advocate for neighborhood public libraries.
+advocate	A	Ask a hospital patient advocate to help review the itemized bill.
+advocate	A	Who was the loudest advocate for adding protected bike lanes downtown?
+advocate	B	Sleep specialists advocate keeping phones out of the bedroom at night.
+advocate	B	Why do you advocate keeping the older payroll software for another year?
+advocate	B	We do not advocate skipping breakfast before an early morning race.
+decrease	A	County clinics reported a steady decrease in flu cases last month.
+decrease	A	Why was there such a sudden decrease in kitchen water pressure?
+decrease	A	A gradual decrease in humidity made the late afternoon much more comfortable.
+decrease	B	Lower the oven temperature slightly to decrease the risk of burning the edges.
+decrease	B	Will the new highway bypass actually decrease downtown traffic?
+decrease	B	Toy sales usually decrease sharply right after the December rush.
+alternate	A	Take the alternate route if the drawbridge is backed up.
+alternate	A	The island ferry runs on alternate Saturdays throughout the winter.
+alternate	A	Do we have an alternate rain date for the outdoor movie?
+alternate	B	We alternate driving the kids to swim practice every week.
+alternate	B	In the baking dish, alternate between layers of roasted eggplant and tomato sauce.
+alternate	B	Why do these porch lights alternate between warm yellow and bright white?
+import	A	That aged cheese is a specialty import from northern Italy.
+import	A	Did the customer data import fail halfway through again?
+import	A	Every commercial import undergoes customs inspection at the port.
+import	B	You can import your phone contacts directly from the backup file.
+import	B	Why do supermarkets import strawberries in the middle of June?
+import	B	Do not import unverified rows into the main accounting table.
+rebel	A	The documentary interviews a former rebel living quietly in exile.
+rebel	A	Was she really a rebel in high school?
+rebel	A	He loved acting like a rebel whenever his strict uncle visited.
+rebel	B	Teenagers often rebel against rigid curfew rules.
+rebel	B	The hungry crew threatened to rebel if rations were cut again.
+rebel	B	Why did suburban voters rebel against the new transit tax?
+reject	A	Toss any chipped mug into the factory reject bin.
+reject	A	That slightly crooked bookcase was a clearance reject from the outlet.
+reject	A	Is this wool sweater a minor reject because of the uneven seam?
+reject	B	The bank may reject your loan application without recent pay stubs.
+reject	B	Do not reject the proposal before reading the cost breakdown in appendix two.
+reject	B	Why did the zoning committee reject both architectural floor plans?
+insult	A	Was that an insult?
+insult	A	She brushed off his rude insult and finished her presentation calmly.
+insult	A	Offering half the asking price for a restored car felt like an insult.
+insult	B	I didn't mean to insult your cooking.
+insult	B	Never insult the server before your dinner arrives.
+insult	B	Why would he insult a longtime client during a routine check-in call?
+extract	A	Stir in one teaspoon of pure vanilla extract.
+extract	A	Does this buttercream frosting call for almond extract or lemon zest?
+extract	A	Add two drops of peppermint extract to the warm melted chocolate.
+extract	B	The oral surgeon had to extract my lower wisdom tooth yesterday.
+extract	B	How do I extract a compressed zip folder on a Mac?
+extract	B	Stone presses extract olive oil without heating the harvested fruit.
+deliberate	A	The referee called it a deliberate foul.
+deliberate	A	Was that omission accidental or deliberate?
+deliberate	A	She took slow, deliberate steps across the black ice on the driveway.
+deliberate	B	The twelve jurors returned to the private room to deliberate.
+deliberate	B	How long will the school board deliberate before announcing its final vote?
+deliberate	B	Take the entire weekend to deliberate before signing the job offer.
+duplicate	A	Can the corner locksmith cut a duplicate key before five?
+duplicate	A	Delete the duplicate from the shared folder.
+duplicate	A	I accidentally ordered a duplicate of the exact same toaster.
+duplicate	B	Right-click the slide to duplicate it.
+duplicate	B	No restaurant has ever managed to duplicate my grandmother's Sunday gravy.
+duplicate	B	Do not duplicate existing rows when merging the two inventory sheets.
+bass	A	Turn the bass down.
+bass	A	He plays bass on the band's new studio album.
+bass	A	Can you hear that bass thumping from the apartment downstairs?
+bass	B	My dad caught a four-pound bass off the wooden pier.
+bass	B	Are we grilling the fresh bass with lemon and dill tonight?
+bass	B	How much is the striped bass per pound at the seafood counter today?
+row	A	Can you row back?
+row	A	We got aisle seats in the third row for Saturday's musical.
+row	A	Plant the carrot seeds in a straight row along the garden fence.
+row	B	The upstairs neighbors had a loud row in the stairwell past midnight.
+row	B	A bitter row broke out between the two regional managers during lunch.
+row	B	Did they ever patch things up after that furious row over the estate?
+sow	A	Wait until after the final spring frost to sow the sweet basil.
+sow	A	Should we sow white clover across the bare patch of lawn?
+sow	A	Sow the radish seeds half an inch deep in loose garden soil.
+sow	B	The sow gave birth to nine healthy piglets before dawn.
+sow	B	Keep the wooden gate latched so the sow stays inside her pen.
+sow	B	Did the veterinarian check on the nursing sow this morning?
+dove	A	A mourning dove perched on our patio railing all morning.
+dove	A	Did you hear that dove cooing outside the bedroom window?
+dove	A	The stage magician produced a white dove from behind the silk scarf.
+dove	B	She dove right in.
+dove	B	The goalkeeper dove to his left and tipped the ball past the post.
+dove	B	He dove under the kitchen table when the firecracker popped outside.
+polish	A	Grab the silver polish from under the kitchen sink.
+polish	A	Don't forget to polish your dress shoes before Saturday's wedding.
+polish	A	Her red nail polish chipped before we even reached the restaurant.
+polish	B	My grandmother taught me a few Polish phrases when I was little.
+polish	B	There is a great Polish bakery two blocks past the post office.
+polish	B	Do they offer beginner Polish classes at the community college?

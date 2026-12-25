@@ -1,0 +1,110 @@
+simile S IH1 M AH0 L IY0
+similes S IH1 M AH0 L IY0 Z
+synecdoche S IH0 N EH1 K D AH0 K IY0
+persephone P ER0 S EH1 F AH0 N IY0
+tamale T AH0 M AA1 L IY0
+tamales T AH0 M AA1 L IY0 Z
+strophe S T R OW1 F IY0
+extempore IH0 K S T EH1 M P ER0 IY0
+systole S IH1 S T AH0 L IY0
+rustled R AH1 S AH0 L D
+pestle P EH1 S AH0 L
+gherkin G ER1 K IH0 N
+gherkins G ER1 K IH0 N Z
+meringue M ER0 AE1 NG
+victuals V IH1 T AH0 L Z
+aeroplane EH1 R AH0 P L EY2 N
+aeroplanes EH1 R AH0 P L EY2 N Z
+antisemitic AE2 N T IY0 S AH0 M IH1 T IH0 K
+audiobook AO1 D IY0 OW0 B UH2 K
+audiobooks AO1 D IY0 OW0 B UH2 K S
+bachelorette B AE2 CH AH0 L ER0 EH1 T
+barcode B AA1 R K OW2 D
+beanie B IY1 N IY0
+catchphrase K AE1 CH F R EY2 Z
+coronavirus K ER0 OW1 N AH0 V AY2 R AH0 S
+cryptocurrency K R IH2 P T OW0 K ER1 AH0 N S IY0
+cursive K ER1 S IH0 V
+cybersecurity S AY2 B ER0 S IH0 K Y UH1 R AH0 T IY0
+dragonfly D R AE1 G AH0 N F L AY2
+dystopian D IH0 S T OW1 P IY0 AH0 N
+ebook IY1 B UH2 K
+ebooks IY1 B UH2 K S
+emoji IH0 M OW1 JH IY0
+emojis IH0 M OW1 JH IY0 Z
+ethereum IH0 TH IH1 R IY0 AH0 M
+fandom F AE1 N D AH0 M
+fizzy F IH1 Z IY0
+flirty F L ER1 T IY0
+footballer F UH1 T B AO2 L ER0
+footballers F UH1 T B AO2 L ER0 Z
+genomic JH AH0 N OW1 M IH0 K
+globalised G L OW1 B AH0 L AY2 Z D
+goosebumps G UW1 S B AH2 M P S
+hashtag HH AE1 SH T AE2 G
+hashtags HH AE1 SH T AE2 G Z
+heatwave HH IY1 T W EY2 V
+hoodie HH UH1 D IY0
+hoodies HH UH1 D IY0 Z
+hygienic HH AY2 JH EH1 N IH0 K
+immersive IH0 M ER1 S IH0 V
+inconsiderate IH2 N K AH0 N S IH1 D ER0 AH0 T
+influencer IH1 N F L UW0 AH0 N S ER0
+influencers IH1 N F L UW0 AH0 N S ER0 Z
+insanely IH0 N S EY1 N L IY0
+lowercase L OW1 ER0 K EY2 S
+magnificence M AE0 G N IH1 F AH0 S AH0 N S
+masterclass M AE1 S T ER0 K L AE2 S
+metadata M EH1 T AH0 D EY2 T AH0
+midfield M IH1 D F IY2 L D
+midfielder M IH1 D F IY2 L D ER0
+millennials M AH0 L EH1 N IY0 AH0 L Z
+mindfulness M AY1 N D F AH0 L N AH0 S
+multidimensional M AH2 L T IY0 D IH0 M EH1 N SH AH0 N AH0 L
+narrating N EH1 R EY2 T IH0 NG
+papyrus P AH0 P AY1 R AH0 S
+playable P L EY1 AH0 B AH0 L
+podcasts P AA1 D K AE2 S T S
+postgraduate P OW2 S T G R AE1 JH UW0 AH0 T
+racecourse R EY1 S K AO2 R S
+ramen R AA1 M AH0 N
+relatable R IH0 L EY1 T AH0 B AH0 L
+satchel S AE1 CH AH0 L
+scaly S K EY1 L IY0
+sentient S EH1 N SH AH0 N T
+sherpa SH ER1 P AH0
+slideshow S L AY1 D SH OW2
+smoothie S M UW1 DH IY0
+smoothies S M UW1 DH IY0 Z
+snowboarding S N OW1 B AO2 R D IH0 NG
+soulmate S OW1 L M EY2 T
+stingray S T IH1 NG R EY2
+supernatural S UW2 P ER0 N AE1 CH ER0 AH0 L
+taxonomic T AE2 K S AH0 N AA1 M IH0 K
+trajectories T R AH0 JH EH1 K T ER0 IY0 Z
+trope T R OW1 P
+tropes T R OW1 P S
+typos T AY1 P OW0 Z
+unicorns Y UW1 N AH0 K AO2 R N Z
+webcam W EH1 B K AE2 M
+wonky W AA1 NG K IY0
+workhouse W ER1 K HH AW2 S
+anemone AH0 N EH1 M AH0 N IY0
+anemones AH0 N EH1 M AH0 N IY0 Z
+touche T UW0 SH EY1
+apocope AH0 P AA1 K AH0 P IY0
+niobe N AY1 OW0 B IY0
+hecate HH EH1 K AH0 T IY0
+circe S ER1 S IY0
+eurydice Y UH0 R IH1 D IH0 S IY0
+andromache AE0 N D R AA1 M AH0 K IY0
+terpsichore T ER0 P S IH1 K ER0 IY0
+lethe L IY1 TH IY0
+calzone K AE0 L Z OW1 N
+dilettante D IH1 L AH0 T AA2 N T
+bruschetta B R UW0 S K EH1 T AH0
+consomme K AA2 N S AH0 M EY1
+praline P R AA1 L IY2 N
+nestling N EH1 S L IH0 NG
+onomatopoeia AA2 N AH0 M AA2 T AH0 P IY1 AH0
+onomatopoeic AA2 N AH0 M AA2 T AH0 P IY1 IH0 K
