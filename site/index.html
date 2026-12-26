@@ -25,10 +25,11 @@
 <link rel="preload" href="plain.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Say Sans";src:url(SaySans.woff2)format("woff2")}
+@font-face{font-family:"Say Sans IPA";src:url(SaySansIPA.woff2)format("woff2");ascent-override:125.3%}
 @font-face{font-family:"Geist";src:url(geist.woff2)format("woff2");font-weight:100 900}
 @font-face{font-family:"Say Plain";src:url(plain.woff2)format("woff2")}
 :root{--ink:#191817;--soft:#66635e;--line:#e4e1db;--page:#fefdfb;--red:#c23b0a;--grey:#76726c;--pick:#f6d9cc;--side:clamp(20px,5vw,72px);color-scheme:light dark}
-@font-palette-values --night{font-family:"Say Sans";base-palette:1;override-colors:0 #ff6e50}
+@font-palette-values --night{font-family:"Say Sans","Say Sans IPA";base-palette:1;override-colors:0 #ff6e50}
 @media(prefers-color-scheme:dark){:root{--ink:#f1eee8;--soft:#a5a19a;--line:#34312e;--page:#161514;--red:#ff6e50;--grey:#a9a59e;--pick:#5a2c20}h1,.try div,.sounds em{font-palette:--night}}
 *{box-sizing:border-box;margin:0}h1{font-weight:400}h2,h3,.pill,header a[href="#top"]{font-weight:500}
 h1,h2{text-wrap:balance}p{text-wrap:pretty}
@@ -91,6 +92,8 @@ input[type=range]::-webkit-slider-runnable-track{height:2px;border-radius:2px;ba
 input[type=range]::-moz-range-track{height:2px;border-radius:2px;background:linear-gradient(90deg,var(--red) var(--v),var(--line) var(--v))}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--red);margin-top:-8px;border:0}
 input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--red);border:0}
+.try.ipa div{font-family:"Say Sans IPA","Say Plain",sans-serif}
+.kind{display:flex;gap:6px 22px;border:0;padding:0;flex-basis:100%}.kind label{display:flex;align-items:center;gap:.5em;min-height:32px;cursor:pointer}.kind input{accent-color:var(--red);margin:0}.kind label:has(:checked){color:var(--ink)}
 .key{display:flex;flex-wrap:wrap;gap:4px 24px;list-style:none;padding:0}
 .key li:nth-child(1){color:var(--red)}.key li:nth-child(2){color:var(--grey)}.key li:nth-child(3){color:var(--ink);font-weight:700}
 .more{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:30px}
@@ -106,7 +109,7 @@ summary{cursor:pointer;margin-top:26px;color:var(--soft);width:fit-content}summa
 .get .pill{font-size:17px;padding:13px 26px}
 .links{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;margin-top:26px}.links .note{flex-basis:100%}
 .repo{display:inline-flex;align-items:center;gap:.5em;min-height:44px;font-weight:500;text-decoration:none}
-.get h3{font-size:16px;margin-bottom:10px}
+.get h3{font-size:16px;margin-bottom:10px}#ipa{margin-top:34px}
 .get p{color:var(--soft)}.get p+p{margin-top:12px}
 pre{font:13px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere;margin-top:12px}
 footer{font-size:14px;margin-top:clamp(88px,13vw,150px);border-top:1px solid var(--line);padding:26px 0 56px;color:var(--soft);display:flex;flex-wrap:wrap;gap:10px 48px;justify-content:space-between}
@@ -138,8 +141,9 @@ footer nav{align-items:flex-start}
 <section id="try">
 <h2>Type a word or a sentence</h2>
 <p class="note">Move the slider left to hide some hints without moving the letters. What you type stays on your device.</p>
-<div class="try"><textarea id="t" spellcheck="false" autocomplete="off" autocapitalize="off" rows="2" aria-label="Type any English text">I thought the island was beautiful, but nobody could pronounce its name.</textarea><div id="h" aria-hidden="true"></div></div>
+<div class="try" id="box"><textarea id="t" spellcheck="false" autocomplete="off" autocapitalize="off" rows="2" aria-label="Type any English text">I thought the island was beautiful, but nobody could pronounce its name.</textarea><div id="h" aria-hidden="true"></div></div>
 <div class="bar">
+<fieldset class="kind" id="kind" aria-label="How to write the hints"><label><input type="radio" name="kind" value="" checked>English spelling</label><label><input type="radio" name="kind" value="ipa">IPA (beta)</label></fieldset>
 <div class="help"><label for="f">Hints</label><input id="f" type="range" min="0" max="100" value="100"><output id="n" for="f">All</output></div>
 <ul class="key"><li>Red letters show the sound</li><li>Gray letters are silent</li><li>Stress the part in bold</li></ul>
 </div>
@@ -173,7 +177,7 @@ footer nav{align-items:flex-start}
 <li><b>f</b><span>as in fun</span><em>phone</em></li>
 <li><b>h</b><span>as in hat</span><em>Jose</em></li>
 <li><b>j</b><span>as in jam</span><em>general</em></li>
-<li><b>k</b><span>as in kit</span><em>length</em></li>
+<li><b>k</b><span>as in kit</span><em>strengths</em></li>
 <li><b>s</b><span>as in sun</span><em>city</em></li>
 <li><b>sh</b><span>as in shop</span><em>special</em></li>
 <li><b>t</b><span>as in top</span><em>asked</em></li>
@@ -187,8 +191,6 @@ footer nav{align-items:flex-start}
 <li><b>yuh</b><span>y + uh</span><em>popular</em></li>
 <li><b>yuu</b><span>y + uu</span><em>cure</em></li>
 <li><b>wuh</b><span>w + uh</span><em>once</em></li>
-<li><b>way</b><span>w + ay</span><em>evacuation</em></li>
-<li><b>juh</b><span>j + uh</span><em>graduating</em></li>
 <li><b>gz</b><span>g + z</span><em>exam</em></li>
 <li><b>gzh</b><span>g + zh</span><em>luxury</em></li>
 <li><b>ksh</b><span>k + sh</span><em>anxious</em></li>
@@ -198,7 +200,7 @@ footer nav{align-items:flex-start}
 </section>
 
 <section id="get" class="get">
-<div><h2>Get the font</h2><p class="note">This is an early version. I’ve tested it with the text engines in macOS, Chrome and Safari. I haven’t tested it on Windows, in Word or in Google Docs yet.</p><div class="links"><a class="pill" href="SaySans.zip" download>Download Say Sans</a><a class="repo" href="https://github.com/adammiribyan/saysans"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#github"/></svg>View on GitHub</a><p class="note">1 MB zip, for your computer and for websites</p></div></div>
+<div><h2>Get the font</h2><p class="note">This is an early version. I’ve tested it with the text engines in macOS, Chrome and Safari. I haven’t tested it on Windows, in Word or in Google Docs yet.</p><div class="links"><a class="pill" href="SaySans.zip" download>Download Say Sans</a><a class="repo" href="https://github.com/adammiribyan/saysans"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#github"/></svg>View on GitHub</a><p class="note">1.5 MB zip, for your computer and for websites</p></div><h3 id="ipa">Say Sans IPA (beta)</h3><p>This font writes the hints in the International Phonetic Alphabet, for people who can read it. It marks a whole word or leaves it plain. Nobody who reads IPA has reviewed it yet, so please <a href="https://github.com/adammiribyan/saysans/issues">tell me what’s wrong</a>.</p><p><a href="SaySansIPA.zip" download>Download the beta</a>, a 1.2 MB zip</p></div>
 <div><h3>On your computer</h3><p>On a Mac, double-click SaySans.ttf and choose Install. On Windows, right-click it and choose Install.</p><p>Choose Say Sans from your app’s font menu, and set the line spacing to about 1.7 to leave room for the hints.</p><p>If your app doesn’t support color fonts, the hints may be black or missing.</p></div>
 <div><h3>On a website</h3><p>Put SaySans.woff2 next to your stylesheet.</p><pre>@font-face {
   font-family: "Say Sans";

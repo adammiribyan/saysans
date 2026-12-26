@@ -450,7 +450,7 @@ def double_dagger(p):
 
 
 def section(p):
-    one = [A.snake(356, 470, 0, p.thin * 0.8, p.side * 0.76, 66 * p.g**0.8, 0, p.stem * 0.76, 10)]
+    one = [A.snake(356, 470, 0, p.thin * 0.8, p.side * 0.76, 66 * p.g**0.8, p.stem * 0.76, 10)]
     return shift(one, 0, 246) + shift(one, 0, -116), (52, 52)
 
 

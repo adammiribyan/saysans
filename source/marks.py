@@ -1,5 +1,6 @@
 """What a reader sees for each letter: which drawing of it, and which small label if any."""
 
+import ipa
 from words import base
 
 SPELL = dict(AA="ah", AE="a", AH="uh", AX="uh", AO="aw", AW="ow", AY="eye", B="b", CH="ch", D="d", DH="th", EH="e", ER="ur", XR="ur", EY="ay", F="f", G="g", HH="h", IH="i", IX="i", IY="ee", JH="j", K="k", L="l", M="m", N="n", NG="ng", OW="oh", OY="oy", P="p", R="r", S="s", SH="sh", T="t", TH="th", UH="uu", UW="oo", V="v", W="w", Y="y", Z="z", ZH="zh")
@@ -8,6 +9,8 @@ NEEDED = {("t", "th"), ("s", "sh"), ("c", "ch"), ("r", "ur")}
 
 
 def respell(sounds):
+    if ipa.MODE:
+        return "_".join(ipa.KEYS[base(s)] for s in sounds)
     return "".join(SPELL[base(s)] for s in sounds)
 
 
@@ -16,6 +19,8 @@ def looks(letter, sounds):
 
     None leaves a letter plain, an empty tuple marks it silent, and a tilde marks a sound shared with its neighbor.
     """
+    if ipa.MODE:
+        return ipa.looks(sounds, letter, base)
     if sounds is None:
         return "", None
     if not sounds:

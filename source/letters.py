@@ -58,7 +58,7 @@ def a(p):
             hole(L(q, 311 - b * 0.97), OUT(q - 60, 306 - b * 0.97, 185, 0.68), S(p.side - 1, (306 - b + low) / 2 + 2, 270, 0.70, 0.62), S(p.side + 101 - (s - 86) * 0.35, low, 0, 0.60), IN(q, 176, 80))], (46, 76)
 
 
-def bowl(p, w, left, top, base):
+def bowl(p, w, top, base):
     """Counter of b, d, p, q and g, before mirroring: straight side on the left."""
     s, h, d = p.stem, p.thin, (p.stem - 86) * 0.35
     m = (top + base) / 2
@@ -67,7 +67,7 @@ def bowl(p, w, left, top, base):
 
 def b(p):
     s, w, v, top = p.stem, 470, p.over, p.x + p.over
-    return [solid(L(0, 0), L(s - 6, 0), OUT(s, 80, 360 - swing(266, -v, s, 80, 0.93)), S(266, -v, 0), S(w, 260, 90), S(270, top, 180), IN(s, 420, 180 + swing(270, top, s, 420, 0.93)), L(s, p.asc), L(0, p.asc - p.slant)), bowl(p, w, 0, top, -v)], (82, 50)
+    return [solid(L(0, 0), L(s - 6, 0), OUT(s, 80, 360 - swing(266, -v, s, 80, 0.93)), S(266, -v, 0), S(w, 260, 90), S(270, top, 180), IN(s, 420, 180 + swing(270, top, s, 420, 0.93)), L(s, p.asc), L(0, p.asc - p.slant)), bowl(p, w, top, -v)], (82, 50)
 
 
 def c(p):
@@ -80,7 +80,7 @@ def c(p):
 def d(p):
     s, w, v, top = p.stem, 470, p.over, p.x + p.over
     q = w - s
-    return [solid(L(w, 0), L(w, p.asc), L(q, p.asc - p.slant), OUT(q, 430, 180 - swing(206, top, q, 430, 0.93)), S(206, top, 180), S(0, 250, 270), S(200, -v, 0), IN(q, 88, swing(200, -v, q, 88, 0.93)), L(q, 0)), wound([tuple((w - x, y) for x, y in seg) for seg in bowl(p, w, 0, top, -v)], False)], (50, 80)
+    return [solid(L(w, 0), L(w, p.asc), L(q, p.asc - p.slant), OUT(q, 430, 180 - swing(206, top, q, 430, 0.93)), S(206, top, 180), S(0, 250, 270), S(200, -v, 0), IN(q, 88, swing(200, -v, q, 88, 0.93)), L(q, 0)), wound([tuple((w - x, y) for x, y in seg) for seg in bowl(p, w, top, -v)], False)], (50, 80)
 
 
 def e(p):
@@ -100,7 +100,7 @@ def g(p):
     s, w, top, low, h = p.stem, 470, p.x + p.over, p.desc - 6, p.thin
     q, t = w - s, 84 * p.g**0.8
     return [solid(L(w, p.x), L(q, p.x - p.slant), OUT(q, 430, 180 - swing(206, top, q, 430, 0.93)), S(206, top, 180), S(0, 257, 270), S(200, 4, 0), IN(q, 98, swing(200, 4, q, 98, 0.93)), OUT(q, -18, 270), S(214, low + h, 180), IN(54, low + 34 + t, 180 - swing(214, low + h, 54, low + 34 + t)), OUT(44, low + 34, 360 - swing(216, low, 44, low + 34)), S(216, low, 0), IN(w, -14, 90)),
-            wound([tuple((w - x, y) for x, y in seg) for seg in bowl(p, w, 0, top, 4)], False)], (50, 80)
+            wound([tuple((w - x, y) for x, y in seg) for seg in bowl(p, w, top, 4)], False)], (50, 80)
 
 
 def arch(p, w, tall):
@@ -114,7 +114,7 @@ def h(p):
     return [arch(p, 442, p.asc)], (82, 77)
 
 
-def flag(p, below, foot):
+def flag(p):
     """i and j share a flagged start."""
     s, f, g, y = p.stem, 57 - (p.stem - 86) * 0.25, 56 * p.g**0.6, p.x - p.slant
     return L(s, p.x), L(-f, y - 5), L(-f, y - 5 - g), L(0, y - g)
@@ -122,12 +122,12 @@ def flag(p, below, foot):
 
 def i(p):
     s = p.stem
-    return [solid(L(0, 0), L(s, 0), *flag(p, 0, 0)), dot(s / 2 - 2, p.asc - 26 - p.dot, p.dot)], (104, 78)
+    return [solid(L(0, 0), L(s, 0), *flag(p)), dot(s / 2 - 2, p.asc - 26 - p.dot, p.dot)], (104, 78)
 
 
 def j(p):
     s, low, h = p.stem, p.desc, p.stem * 0.9
-    return [solid(*flag(p, 0, 0), OUT(0, -46, 270, 0.62), S(-92, low + h, 180), IN(-160, low + h + 11, 180 - swing(-92, low + h, -160, low + h + 11)), OUT(-169, low + 12, 360 - swing(-84, low, -169, low + 12)), S(-84, low, 0), IN(s, -56, 90, 0.62)), dot(s / 2 - 2, p.asc - 26 - p.dot, p.dot)], (104, 78)
+    return [solid(*flag(p), OUT(0, -46, 270, 0.62), S(-92, low + h, 180), IN(-160, low + h + 11, 180 - swing(-92, low + h, -160, low + h + 11)), OUT(-169, low + 12, 360 - swing(-84, low, -169, low + 12)), S(-84, low, 0), IN(s, -56, 90, 0.62)), dot(s / 2 - 2, p.asc - 26 - p.dot, p.dot)], (104, 78)
 
 
 def k(p):
@@ -164,13 +164,13 @@ def o(p):
 
 def p_(p):
     s, w, v, top = p.stem, 470, p.over, p.x + p.over
-    return [solid(L(0, p.desc), L(s, p.desc), OUT(s, 80, 360 - swing(266, -v, s, 80, 0.93)), S(266, -v, 0), S(w, 260, 90), S(270, top, 180), IN(s, 420, 180 + swing(270, top, s, 420, 0.93)), L(s, p.x), L(0, p.x - p.slant)), bowl(p, w, 0, top, -v)], (82, 50)
+    return [solid(L(0, p.desc), L(s, p.desc), OUT(s, 80, 360 - swing(266, -v, s, 80, 0.93)), S(266, -v, 0), S(w, 260, 90), S(270, top, 180), IN(s, 420, 180 + swing(270, top, s, 420, 0.93)), L(s, p.x), L(0, p.x - p.slant)), bowl(p, w, top, -v)], (82, 50)
 
 
 def q(p):
     s, w, v, top = p.stem, 470, p.over, p.x + p.over
     r = w - s
-    return [solid(L(w, p.desc), L(w, p.x), L(r, p.x - p.slant), OUT(r, 430, 180 - swing(206, top, r, 430, 0.93)), S(206, top, 180), S(0, 250, 270), S(200, -v, 0), IN(r, 88, swing(200, -v, r, 88, 0.93)), L(r, p.desc)), wound([tuple((w - x, y) for x, y in seg) for seg in bowl(p, w, 0, top, -v)], False)], (50, 80)
+    return [solid(L(w, p.desc), L(w, p.x), L(r, p.x - p.slant), OUT(r, 430, 180 - swing(206, top, r, 430, 0.93)), S(206, top, 180), S(0, 250, 270), S(200, -v, 0), IN(r, 88, swing(200, -v, r, 88, 0.93)), L(r, p.desc)), wound([tuple((w - x, y) for x, y in seg) for seg in bowl(p, w, top, -v)], False)], (50, 80)
 
 
 def r(p):
@@ -178,7 +178,7 @@ def r(p):
     return [solid(L(0, 0), L(s, 0), OUT(s, 300 - (s - 86) * 0.4, 82), S(238, top - h, 0, 0.60), IN(289, top - h - 10, 343), OUT(298, top - 11, 163), S(246, top, 180, 0.58), IN(s, 402, 180 + swing(246, top, s, 402, 0.93)), L(s, p.x), L(0, p.x - p.slant))], (82, 2)
 
 
-def snake(w, height, v, h, r, cut, lift, spine, x0):
+def snake(w, height, v, h, r, cut, spine, x0):
     """s, S: two open bowls and a heavier spine; the lower bowl is larger."""
     top, cy, g = height + v, height * 0.494, spine / 86
     lx, ly, ux, uy = 6, height * 0.145, w - 29, height * 0.914
@@ -190,7 +190,7 @@ def snake(w, height, v, h, r, cut, lift, spine, x0):
 
 
 def s(p):
-    return [snake(404, p.x, p.over, p.thin, p.side - 2, 82 * p.g**0.8, 0, p.stem, 16)], (38, 42)
+    return [snake(404, p.x, p.over, p.thin, p.side - 2, 82 * p.g**0.8, p.stem, 16)], (38, 42)
 
 
 def t(p):
@@ -377,7 +377,7 @@ def R(p):
 
 
 def S_(p):
-    return [snake(478, p.cap, p.over, p.cthin, p.cside - 1, 94 * p.g**0.8, 0, p.cs * 1.04, 18)], (46, 50)
+    return [snake(478, p.cap, p.over, p.cthin, p.cside - 1, 94 * p.g**0.8, p.cs * 1.04, 18)], (46, 50)
 
 
 def T(p):

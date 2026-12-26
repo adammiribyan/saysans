@@ -7,8 +7,8 @@ authors:
   - given-names: "Adam"
     family-names: "Miribyan"
     orcid: "https://orcid.org/0009-0009-3786-3399"
-version: "6.1.0"
-date-released: "2026-12-25"
+version: "6.2.0"
+date-released: "2026-12-26"
 url: "https://adam.am/saysans/"
 repository-code: "https://github.com/adammiribyan/saysans"
 license:

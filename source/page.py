@@ -16,7 +16,7 @@ COPIED = "page.js OFL.txt credits.txt poster.png poster-dark.png card.jpg geist.
 FILM = "film.js player.js film.vtt film.mp4 film-dark.mp4".split()
 STREAMED = "film film-dark".split()
 COUNTER = """<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"%s"}'></script>"""
-PACKED = "OFL.txt credits.txt README.txt".split()
+PACKED = (("Say Sans", "SaySans", "README.txt"), ("Say Sans IPA", "SaySansIPA", "README-ipa.txt"))
 
 
 def keep(page, name, wanted):
@@ -33,13 +33,15 @@ def main(address="", counter=""):
     page = keep(page, "PUBLISHED", address).replace("{{ADDRESS}}", address.rstrip("/") + "/")
     page = keep(keep(page, "FILM", film), "STILL", not film).replace("{{COUNTER}}", COUNTER % counter if counter else "")
     (site / "index.html").write_text(page, encoding="utf-8")
-    for path in [source / n for n in COPIED + FILM * film] + [fonts / "SaySans.woff2", OUT / "plain.woff2"]:
+    for path in [source / n for n in COPIED + FILM * film] + [fonts / "SaySans.woff2", fonts / "SaySansIPA.woff2", OUT / "plain.woff2"]:
         shutil.copy(path, site)
     for name in STREAMED * film:
         shutil.copytree(source / name, site / name)
-    with zipfile.ZipFile(site / "SaySans.zip", "w", zipfile.ZIP_DEFLATED) as z:
-        for path in [source / n for n in PACKED] + [fonts / "SaySans.ttf", fonts / "SaySans.woff2"]:
-            z.write(path, f"Say Sans/{path.name}")
+    for folder, name, readme in PACKED:
+        with zipfile.ZipFile(site / f"{name}.zip", "w", zipfile.ZIP_DEFLATED) as z:
+            z.write(source / readme, f"{folder}/README.txt")
+            for path in (source / "OFL.txt", source / "credits.txt", fonts / f"{name}.ttf", fonts / f"{name}.woff2"):
+                z.write(path, f"{folder}/{path.name}")
 
 
 if __name__ == "__main__":

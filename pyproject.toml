@@ -1,6 +1,6 @@
 [project]
 name = "say-sans"
-version = "6.1.0"
+version = "6.2.0"
 description = "A free font that shows you how to pronounce English words as you read"
 readme = "README.md"
 license = "Apache-2.0 AND OFL-1.1"

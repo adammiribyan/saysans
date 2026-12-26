@@ -1,9 +1,10 @@
 """One slider inside the font, HELP, from full help at 100 to plain text at 0.
 
 Hints leave one kind at a time, the most common first, because a reader meets those most often. Then silent letters fill out and
-stressed letters settle back. This works because every voice is the same drawing, so one can turn into another point by point.
+stressed letters settle back. The IPA font marks a word in full or not at all, so there everything leaves together at 50. This works because every voice is the same drawing, so one can turn into another point by point.
 """
 
+import ipa
 from fontTools.cu2qu import curves_to_quadratic
 from fontTools.fontBuilder import FontBuilder
 from fontTools.otlLib.builder import buildStatTable
@@ -12,8 +13,10 @@ from fontTools.ttLib.tables import otTables as ot
 from fontTools.ttLib.tables.TupleVariation import TupleVariation
 from fontTools.varLib import featureVars
 
-COMMON = "z ee eye oh ay oo s e aw ah uu j uh sh t yoo ur ch wuh y f i zh yuu gz a yuh juh gzh".split()
-FIRST, STEP, LETTERS, OFF = 97, 2, (28, 6), 3
+COMMON = "z ee eye oh ay oo s e aw ah uu j uh sh t yoo ur ch wuh y f i zh yuu gz a yuh juh v k th ow oy".split()
+SWITCH = 50, 49
+FIRST, STEP, OFF = 97, 2, 49.99 if ipa.MODE else 3
+LETTERS = SWITCH if ipa.MODE else (28, 6)
 
 
 def together(one, dx, other, dx2):
@@ -67,6 +70,9 @@ def journey(moves, start, end):
 
 def leave(label):
     """When this hint starts to go and when it is gone. At every whole number a hint is either all there or not there."""
+    if ipa.MODE:
+        return SWITCH
+    label = "ur" if label == "er" else label
     start = FIRST - STEP * (COMMON.index(label) if label in COMMON else len(COMMON))
     return start, start - 1
 

@@ -1,4 +1,4 @@
-Say Sans 6.1, an early version for American English
+Say Sans 6.2, an early version for American English
 
 Say Sans shows you how to pronounce English words as you read.
 Red letters show the sound. Gray letters are silent. Stress the part in bold.

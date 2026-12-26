@@ -4,6 +4,7 @@ import shutil
 import time
 
 import homographs
+import ipa
 import learn
 import page
 from words import CACHE, OUT, ROOT
@@ -12,6 +13,8 @@ import build
 
 
 def main():
+    if ipa.MODE:
+        raise SystemExit("run source/make_ipa.py for the IPA font")
     began = time.time()
     OUT.mkdir(exist_ok=True)
     CACHE.unlink(missing_ok=True)

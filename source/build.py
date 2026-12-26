@@ -12,6 +12,7 @@ import shutil
 
 import ease
 import font as plain
+import ipa
 import letters as drawings
 from fontTools.colorLib.builder import ColorPaletteType, buildCOLR, buildCPAL
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
@@ -20,6 +21,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables import otTables as ot
 from homographs import AMBIGUOUS
+from learn import ABBREVIATED, NUMBER, TWO_WAY
 from marks import looks
 from settle import MARK, apart, shifts
 from voices import hint, voiced
@@ -27,19 +29,24 @@ from wordfreq import top_n_list
 from words import OUT
 
 LOW, VOWELS = "abcdefghijklmnopqrstuvwxyz", "aeiouy"
-SPLIT, PLAINEST, LIFT = 1000, 60, 96
+SPLIT, PLAINEST, LIFT = 1000, 60, 124 if ipa.MODE else 96
 PALETTES = [["#C23B0A", "#76726C"], ["#FF9466", "#A9A59E"]]
 KINDS = ("grey", "strong", "team", "teamstrong")
-SHORT = "dr mr mrs ms st jr sr vs etc inc ltd prof dept".split() + list(LOW) + "she we me be".split()
-VERSION = "6.100"
-STORY = "Say Sans shows pronunciation and stress in American English."
-STARTS, READINGS = "VSMTNPB", "123"
+SHORT = sorted(ABBREVIATED) + list(LOW) + "she we me be".split()
+VERSION = "6.200"
+NAME = "Say Sans IPA" if ipa.MODE else "Say Sans"
+FILE = NAME.replace(" ", "")
+STORY = "Say Sans IPA shows pronunciation in the International Phonetic Alphabet, and stress, in American English." if ipa.MODE else "Say Sans shows pronunciation and stress in American English."
+STARTS, READINGS = "VSMTNPBQ", "123"
 EDGES = ["edge"] + [f"edge.{x}" for x in (*STARTS, "endV", "endN", "r1", "r2", "r3", "plain")]
+EARLY = 5
+GATE = ["edge.known", *(f"edge.first_{c}" for c in LOW)] if ipa.MODE else []
+NUMBERED = tuple("War Part Act Chapter Volume Book Phase Type Section Title Article Division Class Level Grade Unit Stage Figure Table Elizabeth Charles James George William Henry Edward Richard Napoleon Nicholas Alexander Mary type phase stage".split())
 
 
 def base_font():
     """The plain letters as a font, with its own feature tables set aside to be joined to ours later."""
-    plain.build(OUT / "plain.ttf", family="Say Sans")
+    plain.build(OUT / "plain.ttf", family=NAME)
     f = TTFont(OUT / "plain.ttf")
     f.flavor = "woff2"
     f.save(OUT / "plain.woff2")
@@ -58,7 +65,7 @@ def add_glyphs(font, texts, every):
     Also returns how each changed letter travels back to its plain form, for the HELP slider.
     """
     glyf, hmtx = font["glyf"], font["hmtx"]
-    new, moves = {e: (TTGlyphPen(None).glyph(), 0) for e in EDGES}, {}
+    new, moves = {e: (TTGlyphPen(None).glyph(), 0) for e in EDGES + GATE}, {}
     for g in every:
         strong, there = voiced(g, drawings.STRESSED)
         silent, back = voiced(g, drawings.SILENT)
@@ -145,17 +152,20 @@ def add_rules(font, rules, letters):
         t.Format, t.mapping = 1, {g: [f"{g}.{kind}" if kind else g] + ([MARK + text] if text else []) for gs in letters.values() for g in gs}
         actions[kind, text] = len(lookups)
         lookups.append(extension(2, [t]))
-    for e in EDGES[1:]:
+    for e in EDGES[1:] + GATE:
         t = ot.SingleSubst()
-        t.mapping = {x: e for x in EDGES}
+        t.mapping = {x: e for x in EDGES + GATE}
         actions[e] = len(lookups)
         lookups.append(extension(1, [t]))
-    shapes = {c: [f"{g}{k}" for g in letters[c] for k in ("", *("." + k for k in KINDS))] for c in letters} | {"'": ["quotesingle", "quoteright"], " ": ["space"]}
+    shapes = {c: [f"{g}{k}" for g in letters[c] for k in ("", *("." + k for k in KINDS))] for c in letters} | {"'": ["quotesingle", "quoteright"], " ": ["space"], "-": ["hyphen", "slash"], ".": ["period"], "1": [font.getBestCmap()[ord(c)] for c in "0123456789"]}
     anywhere = shapes | {"#": EDGES}
     exact = shapes | {"#": ["edge"]} | {k: [f"edge.{k}"] for k in STARTS} | {"<": ["edge.endV"], ">": ["edge.endN"]} | {k: [f"edge.r{k}"] for k in READINGS}
     before, after = two["clues"]
-    clues = [("#", f"#{w}# ", "", f"edge.{k}") for w, k in before.items()] + [("#", "", f" #{w}#", f"edge.end{k}") for w, k in after.items()]
-    decide, spoken, numbered = [], [], numbers(two)
+    clues = [("#", f"-#{w}# ", "", None) for w in before] + [("#", "", f" #{w}#-", None) for w in after]
+    clues += [("#", f"#{w}# ", "", f"edge.{k}") for w, k in before.items()] + [("#", "", f" #{w}#", f"edge.end{k}") for w, k in after.items()]
+    spoken, numbered = [], numbers(two)
+    decide = [(a, "", h + "#-", None) for h in numbered for a in "#" + STARTS]
+    decide += [(a, "-#", h, None) for h in numbered for a in "#" + STARTS]
     for h, a, b, r in two["table"]:
         n = numbered[h][r]
         decide.append(("#" if a == "0" else a, "", h + {"0": "#", "V": "<", "N": ">"}[b], f"edge.r{n}"))
@@ -168,10 +178,16 @@ def add_rules(font, rules, letters):
     told = [lookups[actions[f"edge.r{n}"]] for n in READINGS] + [lookups[actions["edge.plain"]]]
     new = [chain(clues, anywhere, actions, font), chain(decide, exact, actions, font), *told, chain(spoken, every_end, actions, font)]
     new.append(chain([(c, a, b, looks(c, s)) for c in LOW for a, b, s in rules[c][::-1]], anywhere, actions, font))
+    if ipa.MODE:
+        firsts = {c.upper(): [f"edge.first_{c}"] for c in LOW} | {"!": ["edge.known"]}
+        new.append(chain([("#", "", c, f"edge.first_{c}") for c in LOW], anywhere, actions, font))
+        unsure = [(w[0].upper(), "", f"{w}#.{gap}1", None) for w in NUMBER for gap in ("", " ")]
+        unsure.append(("D", "!the# ", "does#", None))
+        new.append(chain(unsure + [(w[0].upper(), "", f"{w}#", "edge.known") for w in [*json.load(open(OUT / "known.json")), *sorted(AMBIGUOUS)]], anywhere | firsts, actions, font))
     main = len(lookups)
     lookups.extend(new)
     old = gsub.FeatureList.FeatureRecord[0].Feature.LookupListIndex
-    edges, tidy = old[:4], old[4:]
+    edges, tidy = old[:EARLY], old[EARLY:]
     lookups.extend(lookups[i] for i in tidy)
     gsub.LookupList.LookupCount = len(lookups)
     chosen = {f"ss0{n + 1}": main + 2 + n for n in range(len(told))}
@@ -191,30 +207,47 @@ def features(font, widths, letters, top, used, crowded, ends):
     bases = " ".join(g + s for g in every for s in ("", *("." + k for k in KINDS)))
     sounded, consonants = ("", "strong"), "".join(c for c in LOW if c not in VOWELS)
     say = lambda *keys: "[" + " ".join(MARK + k for k in keys if MARK + k in widths) + "]"
-    doubles = "".join(f"sub {some(c)} {some(c, 'grey')}' by {some(c)}; sub {some(c, 'grey')}' {some(c)} by {some(c)};" for c in consonants)
-    tidy = f"""
+    twins = "".join(f"sub {some(c, *sounded)} {some(c, 'grey')}' by {some(c)}; sub {some(c, 'grey')}' {some(c, *sounded)} by {some(c)};" for c in consonants)
+    twins += f"sub {some('n')} {some('g', 'grey')}' by {some('g')}; sub {some('c')} {some('k', 'grey')}' by {some('k')};"
+    pairs = [(c, c, [m for m in widths if m not in (MARK + "er", MARK + "ur")]) for c in consonants] + [("n", "g", [MARK + "ng"]), ("c", "k", [MARK + "k"])]
+    shared = "".join(f"sub {some(a, *sounded)} [{' '.join(ms)}] {some(b, 'grey')}' by {some(b, 'team')};" for a, b, ms in pairs)
+    unknown = " ".join(e for e in EDGES + GATE if e != "edge.known")
+    blank = "".join(f"sub {before} {some(LOW, k)}' by {some(LOW, 'still')};" for k in ("", *KINDS) for before in (f"[{unknown}]", some(LOW, "still"), f"{some(LOW, 'still')} [quotesingle quoteright]"))
+    tidy = f""" lookup BLANK {{ lookupflag IgnoreMarks; {blank} }} BLANK;
+ lookup BARE {{ lookupflag 0; sub {some(LOW, 'still')} [{" ".join(widths)}]' lookup ERASE; }} BARE;""" if ipa.MODE else ""
+    rest, loud = some(LOW, "", "grey", "team")[:-1] + " quotesingle quoteright]", some(LOW, "strong")
+    once = "".join(f"sub {loud}' {(rest + ' ') * n}{loud} by {some(LOW)};" for n in range(20))
+    tidy += "" if ipa.MODE else f"lookup ONCE {{ lookupflag IgnoreMarks; {once} }} ONCE;"
+    tidy += f"""
  lookup TEAMS {{ lookupflag IgnoreMarks;
   sub {some(VOWELS, '', 'team')} {some(VOWELS + 'w', 'grey')}' by {some(VOWELS + 'w', 'team')};
   sub {some(VOWELS, 'strong', 'teamstrong')} {some(VOWELS + 'w', 'grey')}' by {some(VOWELS + 'w', 'teamstrong')};
-  {doubles}
-  sub {some('n')} {some('g', 'grey')}' by {some('g')}; sub {some('c')} {some('k', 'grey')}' by {some('k')};
+  {"" if ipa.MODE else twins}
  }} TEAMS;
+ {f"lookup SHARED {{ lookupflag 0; {shared} }} SHARED;" if ipa.MODE else ""}
  lookup PAIRS {{ lookupflag 0;
   sub {some(VOWELS, 'team')}' {some(VOWELS, 'team')} {some('r', 'strong')} by {some(VOWELS, 'teamstrong')};
   sub {some(VOWELS, 'team')}' {some('r', 'strong')} by {some(VOWELS, 'teamstrong')};
  }} PAIRS;"""
     regular = [("a", "ay", "iy"), ("e", "ee", "e"), ("o", "oo", "o"), ("o", "oh", "a"), ("a", "aw", "uw"), ("o", "ow", "uw"), ("o", "oy", "iy")]
-    drop = "lookup DROP { " + "".join(f"sub {g} {m} by {g};" for g, m in used) + " } DROP;"
+    drop = "lookup ERASE { " + "".join(f"sub {m} by NULL;" for m in widths) + " } ERASE; " if ipa.MODE else ""
+    drop += "" if ipa.MODE else "lookup DROP { " + "".join(f"sub {g} {m} by {g};" for g, m in used) + " } DROP;"
     tidy += f""" lookup FAMILIAR {{
-  sub {some('t', *sounded)}' lookup DROP {say('th')}'; sub {some('aeiour', *sounded)}' lookup DROP {say('er')}';
+  sub {some('t', *sounded)}' lookup DROP {say('th')}'; sub {some('aeiou', *sounded)}' lookup DROP {say('er')}'; sub {some(VOWELS, 'team', 'teamstrong')} {some('r', *sounded)}' lookup DROP {say('er')}';
   sub {some('s')}' lookup DROP {say('sh')}' {some('h', 'team')}; sub {some('c')}' lookup DROP {say('ch')}' {some('h', 'team')};
-  sub {some('eiu', 'team', 'teamstrong')} {some('r', *sounded)}' lookup DROP {say('ur')}';
+  ignore sub {some(VOWELS, 'team', 'teamstrong')} {some('eiu', 'team', 'teamstrong')} {some('r', *sounded)}' {say('ur')}'; sub {some('eiu', 'team', 'teamstrong')} {some('r', *sounded)}' lookup DROP {say('ur')}';
   {"".join(f"sub {some(a, *sounded)}' lookup DROP {say(text)}' {some(b, 'team', 'teamstrong')};" for a, text, b in regular)}
   {"".join(f"ignore sub {some(c, *sounded)}' {say(*t)}' {some(VOWELS + 'w', 'team', 'teamstrong')}; sub {some(c, *sounded)}' lookup DROP {say(*t)}';" for c, t in (("a", ("a",)), ("e", ("e",)), ("i", ("i",)), ("o", ("ah", "aw"))))}
- }} FAMILIAR;"""
-    halt = [n for c, n in sorted(font.getBestCmap().items()) if chr(c).isdigit() or chr(c) in "@_" or c > 127 and chr(c).isalpha()]
+ }} FAMILIAR;""" if not ipa.MODE else ""
+    halt = [n for c, n in sorted(font.getBestCmap().items()) if chr(c) in "0123456789@_" or c > 127 and chr(c).isalpha() and n != "quoteright"] + [".notdef", "grave", "uni00AD"]
+    figures = " ".join(font.getBestCmap()[ord(c)] for c in "0123456789")
+    hyphened = f"ignore sub @L' hyphen [@L @S @Q hyphen quotedbl quotedblleft {figures}]; sub @L' hyphen by @Z;" if ipa.MODE else "ignore sub [@L @Q] @L' hyphen; ignore sub [@L @Q] @L' @L hyphen; sub @L' hyphen by @Z; sub @L' @L hyphen by @Z;"
+    broken = f"lookup BROKEN {{ ignore sub @L' hyphen [@L @Q hyphen quotedbl quotedblleft {figures}]; sub @L' hyphen by @Z; }} BROKEN;"
+    wide, narrow = partners(ipa.MODE)
     inside = f"[{' '.join(inks)}]"
-    slide = lambda runs: "".join("pos " + " ".join(f"{g}' <{dict(moves)[n]} 0 0 0>" if n in dict(moves) else f"{g}'" for n, g in enumerate(run)) + ";" for run, moves in runs) or f"pos {next(iter(widths))} 0;"
+    lean = f"pos {some(VOWELS, 'team', 'teamstrong')} {some('r', *sounded)} {say('er', 'ur')}' lookup LEAN;" if ipa.MODE else ""
+    either = {"quotesingle": "[quotesingle quoteright quoteleft]", "quotedbl": "[quotedbl quotedblleft quotedblright]"}
+    slide = lambda runs: "".join("pos " + " ".join(f"{either.get(g, g)}' <{dict(moves)[n]} 0 0 0>" if n in dict(moves) else f"{either.get(g, g)}'" for n, g in enumerate(run)) + ";" for run, moves in runs) or f"pos {next(iter(widths))} 0;"
     sets = "".join(f'feature ss0{n} {{ featureNames {{ name "{label}"; }}; sub edge by {e}; }} ss0{n};' for n, (e, label) in enumerate((("edge.r1", "First reading"), ("edge.r2", "Second reading"), ("edge.r3", "Third reading"), ("edge.plain", "No reading")), 1))
     return f"""
 languagesystem DFLT dflt; languagesystem latn dflt;
@@ -222,30 +255,52 @@ languagesystem DFLT dflt; languagesystem latn dflt;
 @S=[@LOWS @UPS]; @HALT=[@S {" ".join(halt)}]; @Z=[{" ".join(g + ".still" for g in every)}];
 {"".join(f"markClass {m} <anchor {w // 2} 0> @SAY;" for m, w in widths.items())}
 {"".join(f"markClass {m} <anchor {w // 2} 0> @MID;" for m, w in widths.items())}
+{"".join(f"markClass {m} <anchor {w // 2} 0> @LEAN;" for m, w in widths.items())}
 lookup OPEN {{ {"".join(f"sub {g} by edge {g};" for g in every)} }} OPEN;
 lookup SHUT {{ {"".join(f"sub {g} by {g} edge;" for g in every)} }} SHUT;
 {drop}
 feature ccmp {{
- lookup STILL {{ sub @UP' @UP by @UPS; sub @LOW @UP' by @UPS; sub @HALT @L' by @Z; sub @S @Q @L' by @Z; ignore sub [@L @Q] @L' hyphen; ignore sub [@L @Q] @L' @L hyphen; sub @L' hyphen by @Z; sub @L' @L hyphen by @Z; }} STILL;
- lookup BACK {{ rsub @L' @HALT by @Z; rsub @L' @Q @S by @Z; }} BACK;
+ {alone(font) if ipa.MODE else broken}
+ lookup STILL {{ ignore sub @UP' @Q @UP @LOW; ignore sub @UP @Q @UP' @LOW; sub @UP' @Q @UP by @UPS; sub @UP @Q @UP' by @UPS; sub [@L @S] period @L' by @Z; sub @UP' @UP by @UPS; sub @LOW @UP' by @UPS; sub @HALT @L' by @Z; sub @S @Q @L' by @Z; sub [@L @S] quoteleft @L' by @Z; {hyphened} }} STILL;
+ lookup BACK {{ rsub @L' @HALT by @Z; rsub @L' [@Q period] @S by @Z; rsub @L' quoteleft @S by @Z; }} BACK;
  lookup STARTS {{ ignore sub @L @L'; ignore sub @L @Q @L'; sub @L' lookup OPEN; }} STARTS;
  lookup ENDS {{ ignore sub @L' @L; ignore sub @L' @Q @L; sub @L' lookup SHUT; }} ENDS;
  {tidy}
- lookup SWEEP {{ {"".join(f"sub {e} by NULL;" for e in EDGES)} }} SWEEP;
+ lookup SWEEP {{ {"".join(f"sub {e} by NULL;" for e in EDGES + GATE)} }} SWEEP;
 }} ccmp;
 {sets}
 {"".join(f"markClass {m} <anchor {w // 2} 0> @THIN;" for m, w in widths.items())}
 lookup BETWEEN {{ {"".join(f"pos base {g} <anchor {(hmtx[g][0] + 560) // 2} {top}> mark @MID;" for g in inks)} }} BETWEEN;
 lookup BESIDE {{ {"".join(f"pos base {g} <anchor {(hmtx[g][0] + 260) // 2} {top}> mark @THIN;" for g in inks)} }} BESIDE;
+lookup LEAN {{ {"".join(f"pos base {g} <anchor 10 {top}> mark @LEAN;" for g in inks if g[0] in "rR")} }} LEAN;
 feature mark {{
  lookup CENTRE {{ {"".join(f"pos base {g} <anchor {hmtx[g][0] // 2} {top}> mark @SAY;" for g in inks)} }} CENTRE;
- lookup OVER {{ pos {inside} [{" ".join(widths)}]' lookup BETWEEN {some('aeouywh', 'team', 'teamstrong')};
-  pos {inside} [{" ".join(widths)}]' lookup BESIDE {some('i', 'team', 'teamstrong')}; }} OVER;
+ lookup OVER {{ {lean} pos {inside} [{" ".join(widths)}]' lookup BETWEEN {some(wide, 'team', 'teamstrong')};
+  pos {inside} [{" ".join(widths)}]' lookup BESIDE {some(narrow, 'team', 'teamstrong')}; }} OVER;
  lookup SETTLE {{ {slide(crowded)} }} SETTLE;
  lookup APART {{ {slide(ends)} }} APART;
 }} mark;
-table GDEF {{ GlyphClassDef [{bases} {' '.join(EDGES)} {' '.join(g + '.still' for g in every)} space quotesingle quoteright], , [{" ".join(widths)}], ; }} GDEF;
+table GDEF {{ GlyphClassDef [{bases} {' '.join(EDGES + GATE)} {' '.join(g + '.still' for g in every)} space quotesingle quoteright], , [{" ".join(widths)}], ; }} GDEF;
 """
+
+
+def partners(all_letters):
+    """The wide and the narrow letters that can share a hint with the letter before them."""
+    return ("abcdeghkmnopqsuvwxyz", "fijlrt") if all_letters else ("aeouywh", "i")
+
+
+def alone(font):
+    """Leave A plain where it is the name of a letter, as in 'Plan A', 'A is a vowel', 'F.B.I.' or '10 a.m.', and I where it may be a number."""
+    joined = "[period slash hyphen plus]"
+    digits = " ".join(font.getBestCmap()[ord(c)] for c in "0123456789")
+    named = "".join(f"sub [a A]' space {' '.join(w)} space by [a.still A.still];" for w in ("is", "was", "has", "or", "and", "to"))
+    named += "ignore sub A' space m e a n s space o f; ignore sub A' space m e a n s space t o;"
+    named += "".join(f"sub A' space {' '.join(w)} space by A.still;" for w in ("comes", "means", "stands"))
+    counted = "".join(f"ignore sub @L {' '.join(w)} space I';" for w in NUMBERED if w.islower()) + "".join(f"sub {' '.join(w)} space I' by I.still;" for w in NUMBERED)
+    return f"""lookup ALONE {{ sub [parenleft quotesingle quotedbl quoteleft quotedblleft] [a A]' [parenright quotesingle quotedbl quoteright quotedblright] by [a.still A.still]; ignore sub [{digits}] space a' m @L; sub [{digits}] space a' m by a.still;
+  ignore sub @L [a A i I]'; ignore sub @L @Q [a A i I]'; ignore sub [a A i I]' @L; ignore sub [a A i I]' @Q @L;
+  sub [A I]' space @UP @UP by [A.still I.still]; sub @UP @UP space [A I]' by [A.still I.still]; {named} {counted}
+  sub {joined} [a A i I]' by [a.still A.still i.still I.still]; sub [a A]' {joined} by [a.still A.still]; ignore sub @L space [i I]' period; sub [i I]' {joined} by [i.still I.still]; sub @L space A' by A.still; ignore sub A' space [@L {digits} dollar sterling Euro yen numbersign bracketleft parenleft quotesingle quotedbl quoteleft quotedblleft]; sub A' by A.still; }} ALONE;"""
 
 
 def widen(table, letters):
@@ -276,20 +331,28 @@ def renamed(record, second):
 
 
 def rejoin(font, kept, letters):
-    """Put the source font's own features back beside ours, for every language it knows."""
+    """Put the source font's own features back beside ours, for every language it knows.
+
+    Kerning goes first: Apple's text engine fixes a hint in place when it reaches it, and kerning after that would drag the hint along.
+    """
     order = font.getGlyphID
     widen(kept["GPOS"].table, letters)
     for tag in ("GSUB", "GPOS"):
         ours, theirs = font[tag].table, kept[tag].table
-        start = len(ours.LookupList.Lookup)
+        kerned = tag == "GPOS"
+        start, moved = (0, len(theirs.LookupList.Lookup)) if kerned else (len(ours.LookupList.Lookup), 0)
+        for lookups, by in ((ours.LookupList.Lookup, moved), (theirs.LookupList.Lookup, start)):
+            for lookup in lookups:
+                for sub in lookup.SubTable:
+                    shift_records(getattr(sub, "ExtSubTable", sub), by)
+        for r in ours.FeatureList.FeatureRecord:
+            r.Feature.LookupListIndex = [n + moved for n in r.Feature.LookupListIndex]
         for lookup in theirs.LookupList.Lookup:
-            for sub in lookup.SubTable:
-                shift_records(getattr(sub, "ExtSubTable", sub), start)
             for sub in lookup.SubTable:
                 cover = getattr(getattr(sub, "ExtSubTable", sub), "Coverage", None)
                 if cover and lookup.LookupType == 2 and tag == "GPOS":
                     resort(getattr(sub, "ExtSubTable", sub), order)
-        ours.LookupList.Lookup.extend(theirs.LookupList.Lookup)
+        ours.LookupList.Lookup = [*theirs.LookupList.Lookup, *ours.LookupList.Lookup] if kerned else [*ours.LookupList.Lookup, *theirs.LookupList.Lookup]
         ours.LookupList.LookupCount = len(ours.LookupList.Lookup)
         mine = {r.FeatureTag: r.Feature for r in ours.FeatureList.FeatureRecord}
         records, made = [], {}
@@ -329,7 +392,7 @@ def shift_records(sub, by):
     for name in ("SubstLookupRecord", "PosLookupRecord"):
         for r in getattr(sub, name, None) or []:
             r.LookupListIndex += by
-    for group in ("ChainSubRuleSet", "ChainSubClassSet", "SubRuleSet", "SubClassSet", "ChainSubRule", "ChainSubClassRule", "SubRule", "SubClassRule"):
+    for group in (f"{chain}{kind}{unit}{level}" for chain in ("Chain", "") for kind in ("Sub", "Pos") for unit in ("Rule", "Class") for level in ("Set", "Rule", "")):
         for x in getattr(sub, group, None) or []:
             if x is not None:
                 shift_records(x, by)
@@ -374,17 +437,22 @@ def build(name, crowded=(), ends=()):
     two = json.load(open(OUT / "homographs.json"))
     if len(AMBIGUOUS) < 150:
         raise SystemExit("the list of two-way words did not load")
-    alone = SHORT + sorted(AMBIGUOUS) + two["also"] + [w for w in top_n_list("en", PLAINEST) if w.isascii() and w.isalpha()] + ["i'm", "i've", "i'll", "i'd"]
+    alone = sorted(AMBIGUOUS) + two["also"] if ipa.MODE else SHORT + sorted(AMBIGUOUS | TWO_WAY) + two["also"] + [w for w in top_n_list("en", PLAINEST) if w.isascii() and w.isalpha()] + ["i'm", "i've", "i'll", "i'd"]
     for w in alone:
         for i, c in enumerate(w):
             if c != "'":
                 rules[c].append(("#" + w[:i], w[i + 1 :] + "#", None))
+    for w in () if ipa.MODE else NUMBER:
+        for i, c in enumerate(w):
+            rules[c].extend(("#" + w[:i], f"{w[i + 1 :]}#.{gap}1", None) for gap in ("", " "))
+    for i, c in enumerate("does" * (not ipa.MODE)):
+        rules[c].append(("#the# #" + "does"[:i], "does"[i + 1 :] + "#", None))
     font, kept = base_font()
     cmap = font.getBestCmap()
     letters = {c: [cmap[ord(c)], cmap[ord(c.upper())]] for c in LOW}
     every = [g for gs in letters.values() for g in gs]
     seen = {(c, *looks(c, s)) for c, rs in rules.items() for _, _, s in rs} | {(c, *looks(c, tuple(s))) for r, p in two["paths"].items() for c, s in zip(r.split("|")[0], p)}
-    widths, moves = add_glyphs(font, {t: "ur" if t == "er" else t for t in sorted({t for _, _, t in seen if t})}, every)
+    widths, moves = add_glyphs(font, {t: "ur" if t == "er" and not ipa.MODE else t for t in sorted({t for _, _, t in seen if t})}, every)
     top = drawings.PLAIN.asc + LIFT
     used = sorted({(g + ("." + k if k else ""), MARK + t) for c, k, t in seen if t for g in letters[c]})
     addOpenTypeFeaturesFromString(font, features(font, widths, letters, top, used, crowded, ends))
@@ -392,6 +460,9 @@ def build(name, crowded=(), ends=()):
     rejoin(font, kept, letters)
     colour = {m: [(m, 0)] for m in widths} | {f"{g}.grey": [(f"{g}.grey", 1)] for g in every}
     shades = [[tuple(int(c[n : n + 2], 16) / 255 for n in (1, 3, 5)) + (1.0,) for c in p] for p in PALETTES]
+    for g in font.getGlyphOrder():
+        if font["glyf"][g].numberOfContours > 1:
+            font["glyf"][g].flags[0] |= 0x40
     font["COLR"], font["CPAL"] = buildCOLR(colour, version=0, glyphMap=font.getReverseGlyphMap()), buildCPAL(shades, paletteTypes=[ColorPaletteType.USABLE_WITH_LIGHT_BACKGROUND, ColorPaletteType.USABLE_WITH_DARK_BACKGROUND])
     finish(font, name, top)
     font["OS/2"].usMaxContext = maxCtxFont(font)
@@ -408,16 +479,16 @@ def build(name, crowded=(), ends=()):
 def main():
     """Build once, see which hints touch, build again with those moved apart, and repeat for words a shorter rule got wrong."""
     os.environ.setdefault("SOURCE_DATE_EPOCH", "1798000000")
-    ready, crowded = OUT / "SaySans.ttf", OUT / "crowded.ttf"
-    build("Say Sans")
+    ready, crowded = OUT / f"{FILE}.ttf", OUT / "crowded.ttf"
+    build(NAME)
     shutil.copy(ready, crowded)
-    build("Say Sans", shifts(crowded)[0])
+    build(NAME, shifts(crowded)[0])
     missed = []
-    while left := [j for j in shifts(ready)[1] if j not in missed]:
+    while left := [j for j in shifts(ready, done=True)[1] if j not in missed]:
         print(f"{len(left)} words to space again")
         missed += left
-        build("Say Sans", shifts(crowded, missed)[0])
-    build("Say Sans", shifts(crowded, missed)[0], apart(ready))
+        build(NAME, shifts(crowded, missed)[0])
+    build(NAME, shifts(crowded, missed)[0], apart(ready))
 
 
 if __name__ == "__main__":

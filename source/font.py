@@ -59,16 +59,17 @@ def smooth(font):
 
 
 def build(path, voice=letters.PLAIN, family="Say Letters"):
-    order = [".notdef", "space", *ALL]
-    glyphs, metrics = {n: TTGlyphPen(None).glyph() for n in order[:2]}, {".notdef": (560, 70), "space": (WORD, 0)}
+    order = [".notdef", "space", "uni00AD", "uni000A", "uni02BB", *ALL]
+    glyphs, metrics = {n: TTGlyphPen(None).glyph() for n in order[:5]}, {".notdef": (560, 70), "space": (WORD, 0), "uni00AD": (0, 0), "uni000A": (WORD, 0), "uni02BB": (0, 0)}
     glyphs[".notdef"] = glyph(signs.empty_box(letters.PLAIN))
     for n in ALL:
         drawn, dx, advance = placed(n, voice)
         glyphs[n] = glyph(drawn, dx)
         metrics[n] = advance, round(extent(drawn)[0] + dx)
+    glyphs["uni02BB"], metrics["uni02BB"] = glyphs["quoteleft"], metrics["quoteleft"]
     fb = FontBuilder(1000, isTTF=True)
     fb.setupGlyphOrder(order)
-    fb.setupCharacterMap({32: "space"} | {ord(c): n for n, (c, _) in DRAWN.items()} | {0xA0: "space", 0xAD: "hyphen"})
+    fb.setupCharacterMap({32: "space"} | {ord(c): n for n, (c, _) in DRAWN.items()} | {9: "uni000A", 10: "uni000A", 13: "uni000A", 0xA0: "space", 0xAD: "uni00AD", 0x2010: "hyphen", 0x2011: "hyphen", 0x2BC: "quoteright", 0x2BB: "uni02BB"})
     fb.setupGlyf(glyphs)
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=950, descent=-260)
