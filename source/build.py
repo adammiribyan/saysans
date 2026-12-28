@@ -14,6 +14,7 @@ import ease
 import font as plain
 import ipa
 import letters as drawings
+import uk
 from fontTools.colorLib.builder import ColorPaletteType, buildCOLR, buildCPAL
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.otlLib.maxContextCalc import maxCtxFont
@@ -33,14 +34,14 @@ SPLIT, PLAINEST, LIFT = 1000, 60, 124 if ipa.MODE else 96
 PALETTES = [["#C23B0A", "#76726C"], ["#FF9466", "#A9A59E"]]
 KINDS = ("grey", "strong", "team", "teamstrong")
 SHORT = sorted(ABBREVIATED) + list(LOW) + "she we me be".split()
-VERSION = "6.200"
-NAME = "Say Sans IPA" if ipa.MODE else "Say Sans"
+VERSION = "0.100" if uk.MODE else "6.200"
+NAME = "Say Sans IPA" if ipa.MODE else "Say Sans UK" if uk.MODE else "Say Sans"
 FILE = NAME.replace(" ", "")
-STORY = "Say Sans IPA shows pronunciation in the International Phonetic Alphabet, and stress, in American English." if ipa.MODE else "Say Sans shows pronunciation and stress in American English."
+STORY = "Say Sans UK shows pronunciation and stress in standard southern British English. Based on Say Sans by Adam Miribyan." if uk.MODE else "Say Sans IPA shows pronunciation in the International Phonetic Alphabet, and stress, in American English." if ipa.MODE else "Say Sans shows pronunciation and stress in American English."
 STARTS, READINGS = "VSMTNPBQ", "123"
 EDGES = ["edge"] + [f"edge.{x}" for x in (*STARTS, "endV", "endN", "r1", "r2", "r3", "plain")]
 EARLY = 5
-GATE = ["edge.known", *(f"edge.first_{c}" for c in LOW)] if ipa.MODE else []
+GATE = ["edge.known", *(f"edge.first_{c}" for c in LOW)] if ipa.MODE or uk.MODE else []
 NUMBERED = tuple("War Part Act Chapter Volume Book Phase Type Section Title Article Division Class Level Grade Unit Stage Figure Table Elizabeth Charles James George William Henry Edward Richard Napoleon Nicholas Alexander Mary type phase stage".split())
 
 
@@ -163,6 +164,7 @@ def add_rules(font, rules, letters):
     before, after = two["clues"]
     clues = [("#", f"-#{w}# ", "", None) for w in before] + [("#", "", f" #{w}#-", None) for w in after]
     clues += [("#", f"#{w}# ", "", f"edge.{k}") for w, k in before.items()] + [("#", "", f" #{w}#", f"edge.end{k}") for w, k in after.items()]
+    clues = clues or [("#", "", "zqzq", None)]
     spoken, numbered = [], numbers(two)
     decide = [(a, "", h + "#-", None) for h in numbered for a in "#" + STARTS]
     decide += [(a, "-#", h, None) for h in numbered for a in "#" + STARTS]
@@ -174,16 +176,17 @@ def add_rules(font, rules, letters):
             for i, (c, s) in enumerate(zip(h, two["paths"][f"{h}|{r}"])):
                 spoken.append((c, str(n) + h[:i], h[i + 1 :], looks(c, tuple(s))))
     spoken = [(c, a, b + end, x) for c, a, b, x in spoken for end in ("#", a[0])]
+    decide, spoken = decide or [("#", "", "zqzq", None)], spoken or [("z", "zqz", "", None)]
     every_end = {k: v for k, v in exact.items() if k not in "#<>"} | {"#": ["edge", "edge.endV", "edge.endN"]}
     told = [lookups[actions[f"edge.r{n}"]] for n in READINGS] + [lookups[actions["edge.plain"]]]
     new = [chain(clues, anywhere, actions, font), chain(decide, exact, actions, font), *told, chain(spoken, every_end, actions, font)]
     new.append(chain([(c, a, b, looks(c, s)) for c in LOW for a, b, s in rules[c][::-1]], anywhere, actions, font))
-    if ipa.MODE:
+    if ipa.MODE or uk.MODE:
         firsts = {c.upper(): [f"edge.first_{c}"] for c in LOW} | {"!": ["edge.known"]}
         new.append(chain([("#", "", c, f"edge.first_{c}") for c in LOW], anywhere, actions, font))
         unsure = [(w[0].upper(), "", f"{w}#.{gap}1", None) for w in NUMBER for gap in ("", " ")]
         unsure.append(("D", "!the# ", "does#", None))
-        new.append(chain(unsure + [(w[0].upper(), "", f"{w}#", "edge.known") for w in [*json.load(open(OUT / "known.json")), *sorted(AMBIGUOUS)]], anywhere | firsts, actions, font))
+        new.append(chain(unsure + [(w[0].upper(), "", f"{w}#", "edge.known") for w in [*json.load(open(OUT / "known.json")), *(() if uk.MODE else sorted(AMBIGUOUS))]], anywhere | firsts, actions, font))
     main = len(lookups)
     lookups.extend(new)
     old = gsub.FeatureList.FeatureRecord[0].Feature.LookupListIndex
@@ -214,7 +217,7 @@ def features(font, widths, letters, top, used, crowded, ends):
     unknown = " ".join(e for e in EDGES + GATE if e != "edge.known")
     blank = "".join(f"sub {before} {some(LOW, k)}' by {some(LOW, 'still')};" for k in ("", *KINDS) for before in (f"[{unknown}]", some(LOW, "still"), f"{some(LOW, 'still')} [quotesingle quoteright]"))
     tidy = f""" lookup BLANK {{ lookupflag IgnoreMarks; {blank} }} BLANK;
- lookup BARE {{ lookupflag 0; sub {some(LOW, 'still')} [{" ".join(widths)}]' lookup ERASE; }} BARE;""" if ipa.MODE else ""
+ lookup BARE {{ lookupflag 0; sub {some(LOW, 'still')} [{" ".join(widths)}]' lookup ERASE; }} BARE;""" if ipa.MODE or uk.MODE else ""
     rest, loud = some(LOW, "", "grey", "team")[:-1] + " quotesingle quoteright]", some(LOW, "strong")
     once = "".join(f"sub {loud}' {(rest + ' ') * n}{loud} by {some(LOW)};" for n in range(20))
     tidy += "" if ipa.MODE else f"lookup ONCE {{ lookupflag IgnoreMarks; {once} }} ONCE;"
@@ -230,14 +233,14 @@ def features(font, widths, letters, top, used, crowded, ends):
   sub {some(VOWELS, 'team')}' {some('r', 'strong')} by {some(VOWELS, 'teamstrong')};
  }} PAIRS;"""
     regular = [("a", "ay", "iy"), ("e", "ee", "e"), ("o", "oo", "o"), ("o", "oh", "a"), ("a", "aw", "uw"), ("o", "ow", "uw"), ("o", "oy", "iy")]
-    drop = "lookup ERASE { " + "".join(f"sub {m} by NULL;" for m in widths) + " } ERASE; " if ipa.MODE else ""
+    drop = "lookup ERASE { " + "".join(f"sub {m} by NULL;" for m in widths) + " } ERASE; " if ipa.MODE or uk.MODE else ""
     drop += "" if ipa.MODE else "lookup DROP { " + "".join(f"sub {g} {m} by {g};" for g, m in used) + " } DROP;"
     tidy += f""" lookup FAMILIAR {{
   sub {some('t', *sounded)}' lookup DROP {say('th')}'; sub {some('aeiou', *sounded)}' lookup DROP {say('er')}'; sub {some(VOWELS, 'team', 'teamstrong')} {some('r', *sounded)}' lookup DROP {say('er')}';
   sub {some('s')}' lookup DROP {say('sh')}' {some('h', 'team')}; sub {some('c')}' lookup DROP {say('ch')}' {some('h', 'team')};
   ignore sub {some(VOWELS, 'team', 'teamstrong')} {some('eiu', 'team', 'teamstrong')} {some('r', *sounded)}' {say('ur')}'; sub {some('eiu', 'team', 'teamstrong')} {some('r', *sounded)}' lookup DROP {say('ur')}';
   {"".join(f"sub {some(a, *sounded)}' lookup DROP {say(text)}' {some(b, 'team', 'teamstrong')};" for a, text, b in regular)}
-  {"".join(f"ignore sub {some(c, *sounded)}' {say(*t)}' {some(VOWELS + 'w', 'team', 'teamstrong')}; sub {some(c, *sounded)}' lookup DROP {say(*t)}';" for c, t in (("a", ("a",)), ("e", ("e",)), ("i", ("i",)), ("o", ("ah", "aw"))))}
+  {"".join(f"ignore sub {some(c, *sounded)}' {say(*t)}' {some(VOWELS + 'w', 'team', 'teamstrong')}; sub {some(c, *sounded)}' lookup DROP {say(*t)}';" for c, t in (("a", ("a",)), ("e", ("e",)), ("i", ("i",)), ("o", ("o",) if uk.MODE else ("ah", "aw"))))}
  }} FAMILIAR;""" if not ipa.MODE else ""
     halt = [n for c, n in sorted(font.getBestCmap().items()) if chr(c) in "0123456789@_" or c > 127 and chr(c).isalpha() and n != "quoteright"] + [".notdef", "grave", "uni00AD"]
     figures = " ".join(font.getBestCmap()[ord(c)] for c in "0123456789")
@@ -437,22 +440,24 @@ def build(name, crowded=(), ends=()):
     two = json.load(open(OUT / "homographs.json"))
     if len(AMBIGUOUS) < 150:
         raise SystemExit("the list of two-way words did not load")
-    alone = sorted(AMBIGUOUS) + two["also"] if ipa.MODE else SHORT + sorted(AMBIGUOUS | TWO_WAY) + two["also"] + [w for w in top_n_list("en", PLAINEST) if w.isascii() and w.isalpha()] + ["i'm", "i've", "i'll", "i'd"]
+    if uk.MODE:
+        rules["r"].extend(uk.links())
+    alone = [] if uk.MODE else sorted(AMBIGUOUS) + two["also"] if ipa.MODE else SHORT + sorted(AMBIGUOUS | TWO_WAY) + two["also"] + [w for w in top_n_list("en", PLAINEST) if w.isascii() and w.isalpha()] + ["i'm", "i've", "i'll", "i'd"]
     for w in alone:
         for i, c in enumerate(w):
             if c != "'":
                 rules[c].append(("#" + w[:i], w[i + 1 :] + "#", None))
-    for w in () if ipa.MODE else NUMBER:
+    for w in () if ipa.MODE or uk.MODE else NUMBER:
         for i, c in enumerate(w):
             rules[c].extend(("#" + w[:i], f"{w[i + 1 :]}#.{gap}1", None) for gap in ("", " "))
-    for i, c in enumerate("does" * (not ipa.MODE)):
+    for i, c in enumerate("does" * (not ipa.MODE and not uk.MODE)):
         rules[c].append(("#the# #" + "does"[:i], "does"[i + 1 :] + "#", None))
     font, kept = base_font()
     cmap = font.getBestCmap()
     letters = {c: [cmap[ord(c)], cmap[ord(c.upper())]] for c in LOW}
     every = [g for gs in letters.values() for g in gs]
     seen = {(c, *looks(c, s)) for c, rs in rules.items() for _, _, s in rs} | {(c, *looks(c, tuple(s))) for r, p in two["paths"].items() for c, s in zip(r.split("|")[0], p)}
-    widths, moves = add_glyphs(font, {t: "ur" if t == "er" and not ipa.MODE else t for t in sorted({t for _, _, t in seen if t})}, every)
+    widths, moves = add_glyphs(font, {t: "ur" if t == "er" and not ipa.MODE else t for t in sorted({t for _, _, t in seen if t} | ({"er", "ur", "th", "sh", "ch"} if uk.MODE else set()))}, every)
     top = drawings.PLAIN.asc + LIFT
     used = sorted({(g + ("." + k if k else ""), MARK + t) for c, k, t in seen if t for g in letters[c]})
     addOpenTypeFeaturesFromString(font, features(font, widths, letters, top, used, crowded, ends))

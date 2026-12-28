@@ -13,6 +13,7 @@ import math
 import re
 
 import ipa
+import uk
 from words import DATA, OUT, hang, load
 
 SOURCE = DATA / "homographs" / "data"
@@ -185,6 +186,10 @@ def test(table, clues, part="eval"):
 
 
 def main():
+    if uk.MODE:
+        # The labeled readings are American, so for now every two-way word stays plain.
+        json.dump({"clues": [{}, {}], "table": [], "paths": {}, "also": sorted(h + end for h in AMBIGUOUS for end in ("s", "'s"))}, open(OUT / "homographs.json", "w"))
+        return
     data = [*sentences("train"), *written()]
     clues, typed = learn_clues(data)
     table = decide(data, clues, typed)

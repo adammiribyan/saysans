@@ -9,13 +9,13 @@ Say Sans is a free font that shows you how to pronounce English words as you rea
 
 Red letters show the sound. Gray letters are silent. Stress the part in bold. Try it at [adam.am/saysans](https://adam.am/saysans/).
 
-There are two fonts. **Say Sans** writes its hints in English spelling, like "ee" and "oo", and only where a letter doesn't make its usual sound. **Say Sans IPA**, which is in beta, writes them in the International Phonetic Alphabet, for people who can read it. It covers every sound that the letter alone doesn't tell you.
+There are three fonts. **Say Sans** writes its hints in English spelling, like "ee" and "oo", and only where a letter doesn't make its usual sound. **Say Sans IPA**, which is in beta, writes them in the International Phonetic Alphabet, for people who can read it. It covers every sound that the letter alone doesn't tell you. **Say Sans UK**, a prototype, writes the same kind of hints as Say Sans for standard southern British English.
 
-This is an early version. Both fonts use General American pronunciation.
+This is an early version. Say Sans and Say Sans IPA use General American pronunciation.
 
 ## Use it
 
-Download [SaySans.ttf](fonts/SaySans.ttf), or [SaySansIPA.ttf](fonts/SaySansIPA.ttf) for the IPA beta. On a Mac, double-click it and choose Install. On Windows, right-click it and choose Install. Choose Say Sans from your app's font menu, and set the line spacing to about 1.7 to leave room for the hints.
+Download [SaySans.ttf](fonts/SaySans.ttf), [SaySansIPA.ttf](fonts/SaySansIPA.ttf) for the IPA beta, or [SaySansUK.ttf](fonts/SaySansUK.ttf) for the British prototype. On a Mac, double-click it and choose Install. On Windows, right-click it and choose Install. Choose Say Sans from your app's font menu, and set the line spacing to about 1.7 to leave room for the hints.
 
 If your app doesn't support color fonts, the hints may be black or missing.
 
@@ -48,6 +48,8 @@ The font adds the hints with the same OpenType rules that other fonts use to joi
 
 Say Sans IPA is built from the same files. `source/ipa.py` holds its symbols and its spelling choices. It marks a word in full or not at all, so any word it doesn't know stays plain.
 
+Say Sans UK is built from the same drawings, with sounds from the Britfone dictionary instead of CMUdict. `source/uk.py` holds what is British about it. An r is gray where it is silent, as in "car", and black where the next word brings it back, as in "far away". Any word it doesn't know stays plain, unless it is a regular form, like "-s" or "-ing", of a word it knows.
+
 ## How the words were checked
 
 Two AI models, GPT and Gemini, wrote down the pronunciation of every marked word without seeing ours. Where both gave the same answer and ours was different, we changed ours. A small neural net, trained from scratch on a Mac, proposed readings for words that had no hints, and we added the ones both models agreed with. The corrections are in `data/heard.txt` and the added words in `data/net.txt`.
@@ -62,7 +64,7 @@ uv run pytest
 uv run source/score.py
 ```
 
-Put `SAY=ipa` in front for Say Sans IPA, and use `source/make_ipa.py` to build it.
+Put `SAY=ipa` in front for Say Sans IPA, and use `source/make_ipa.py` to build it. For Say Sans UK, use `SAY=uk` and `source/make_uk.py`, and test it with `SAY=uk uv run pytest tests/test_uk.py`.
 
 `make.py` writes the font to `fonts/` and the web page to `build/site/`. The film on the web page is not in this repository.
 
@@ -84,8 +86,10 @@ Some words will still have no hints. You can also open an issue and tell me the 
 - If a word has a letter that the font doesn't have, like the ḥ in "Aḥmad", some programs take that letter from another font. The rest of the word may then get hints as if it were a word of its own. The same can happen when only a part of a word is in italics or has a link.
 - I haven't tested it with English learners in a formal study, and nobody who reads IPA has reviewed Say Sans IPA yet. If you do, please open an issue and tell me what's wrong.
 
+- No British speaker has reviewed Say Sans UK yet. It leaves every word with two pronunciations plain, like "record" and "live", because the data for choosing between them is American.
+
 ## Licenses
 
 - The font in `fonts/` is under the [SIL Open Font License 1.1](fonts/OFL.txt). You can use it in personal and paid work.
 - The code is under the [Apache License 2.0](LICENSE).
-- The data in `data/cmudict` and `data/homographs` has its own licenses, in those folders. [CREDITS.txt](CREDITS.txt) has the full notices.
+- The data in `data/cmudict`, `data/homographs` and `data/britfone` has its own licenses, in those folders. [CREDITS.txt](CREDITS.txt) has the full notices.

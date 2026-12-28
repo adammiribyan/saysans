@@ -5,6 +5,7 @@ stressed letters settle back. The IPA font marks a word in full or not at all, s
 """
 
 import ipa
+import uk
 from fontTools.cu2qu import curves_to_quadratic
 from fontTools.fontBuilder import FontBuilder
 from fontTools.otlLib.builder import buildStatTable
@@ -13,7 +14,7 @@ from fontTools.ttLib.tables import otTables as ot
 from fontTools.ttLib.tables.TupleVariation import TupleVariation
 from fontTools.varLib import featureVars
 
-COMMON = "z ee eye oh ay oo s e aw ah uu j uh sh t yoo ur ch wuh y f i zh yuu gz a yuh juh v k th ow oy".split()
+COMMON = "z ee eye oh ay oo s e aw ah uu j uh sh t yoo ur ch wuh y f i zh yuu gz a yuh juh v k th ow oy".split() + ["o", "air"] * uk.MODE
 SWITCH = 50, 49
 FIRST, STEP, OFF = 97, 2, 49.99 if ipa.MODE else 3
 LETTERS = SWITCH if ipa.MODE else (28, 6)
@@ -87,7 +88,7 @@ def add(font, letters, hints):
         mid = (glyf[g].xMin + glyf[g].xMax) / 2
         variations[g] = journey([(round(mid - x), -y) for x, y in c], *leave(label))
     fb = FontBuilder(font=font)
-    fb.setupFvar([("HELP", 0, 100, 100, "Help")], [dict(location={"HELP": 100}, stylename="Regular"), dict(location={"HELP": 0}, stylename="Plain")])
+    fb.setupFvar([("HELP", 0, 100, 100, "Help")], [dict(location={"HELP": 100}, stylename="Regular")] + [dict(location={"HELP": 0}, stylename="Plain")] * (not uk.MODE))
     fb.setupGvar({g: variations.get(g, []) for g in font.getGlyphOrder()})
     buildStatTable(font, [dict(tag="HELP", name="Help", values=[dict(value=100, name="Regular", flags=2), dict(value=0, name="Plain")])], elidedFallbackName="Regular")
     table = font["GSUB"].table

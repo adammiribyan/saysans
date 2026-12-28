@@ -12,13 +12,14 @@ import re
 
 import ipa
 import uharfbuzz as hb
+import uk
 from homographs import AMBIGUOUS, SOURCE, readings
 from marks import looks, respell
 from settle import MARK
 from words import DATA, OUT, ROOT, hang, load
 
 WORD = re.compile(r"[A-Za-z]+(?:[’'][A-Za-z]+)*")
-FONT = ROOT / "fonts" / ("SaySansIPA.ttf" if ipa.MODE else "SaySans.ttf")
+FONT = ROOT / "fonts" / ("SaySansIPA.ttf" if ipa.MODE else "SaySansUK.ttf" if uk.MODE else "SaySans.ttf")
 NAMED = {"read": ("read_past", "read_present"), "close": ("close_adj-nou", "close_vrb"), "lead": ("lead_nou", "lead_nou-vrb"), "content": ("content_nou", "content_adj-nou-vrb"), "minute": ("minute", "minute_adj"), "learned": ("learned_vrb", "learned_adj"), "tear": ("tear_nou", "tear_vrb"), "bow": ("bow_nou-knot", "bow_nou-ship"), "wound": ("wound_nou-vrb", "wound_vrb"), "bass": ("bass", "bass_corp"), "row": ("row_1", "row_2"), "sow": ("sow", "sow_nou"), "dove": ("dove", "dove_vrb"), "polish": ("polish", "polish_geo")}
 
 

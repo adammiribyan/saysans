@@ -13,6 +13,7 @@ import random
 import re
 
 import ipa
+import uk
 from wordfreq import top_n_list, word_frequency
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -24,11 +25,13 @@ VOWELS = "aeiouy"
 ENDINGS = {(c, (v, s)) for c, s in (("s", "Z"), ("d", "D"), ("v", "V")) for v in ("AX", "IX", "AH", "IH")}
 OWN_BEAT = re.compile("(?<=[sxz])'s$|(?<=[cs]h)'s$|(?<=[cgsxz]e)'s$|(?<=[cs]he)'s$|(?<=[td])'d$|(?<=[^aeiouy])'ve$")
 SEAM = re.compile("(?<=wher)eas$|e(over|after|apple|upon|ups?|outs?|abouts?|arms?|owners?|off)$")
-VOICED = {"AA", "AE", "AH", "AO", "AW", "AY", "EH", "ER", "EY", "IH", "IY", "OW", "OY", "UH", "UW", "AX", "IX", "XR"}
+VOICED = {"AA", "AE", "AH", "AO", "AW", "AY", "EH", "ER", "EY", "IH", "IY", "OW", "OY", "UH", "UW", "AX", "IX", "XR", "OG", "EA"}
 SPELLS = dict(b="B", c="K S CH SH", d="D T JH", f="F V", g="G JH ZH F K", h="HH", j="JH HH Y ZH", k="K", l="L", m="M", n="N NG", p="P F", q="K", r="R ER XR", s="S Z SH ZH", t="T CH SH TH DH D ZH", v="V F", w="W V", x="K+S G+Z Z K K+SH G+ZH", y="Y", z="Z S T+S ZH", a="", e="", i="Y", o="W+AH W+AA W", u="W Y+UW Y+AX Y+UH Y+ER Y+XR Y")
 REPAIRED = {"usually": "Y UW1 ZH AH0 L IY0", "casually": "K AE1 ZH AH0 L IY0", "eventually": "IH0 V EH1 N CH AH0 L IY0", "usual": "Y UW1 ZH UW0 AH0 L", "unusual": "AH0 N Y UW1 ZH UW0 AH0 L", "visual": "V IH1 ZH UW0 AH0 L", "casual": "K AE1 ZH UW0 AH0 L", "actual": "AE1 K CH UW0 AH0 L", "individual": "IH2 N D AH0 V IH1 JH UW0 AH0 L", "individuals": "IH2 N D AH0 V IH1 JH UW0 AH0 L Z", "individual's": "IH2 N D AH0 V IH1 JH UW0 AH0 L Z", "casualty": "K AE1 ZH AH0 L T IY0", "casualties": "K AE1 ZH AH0 L T IY0 Z", "really": "R IY1 L IY0", "thirty": "TH ER1 T IY0", "february": "F EH1 B R UW0 EH2 R IY0", "glasgow": "G L AE1 S G OW0", "insignificant": "IH2 N S IH0 G N IH1 F IH0 K AH0 N T", "neuronal": "N UH1 R AH0 N AH0 L", "mishap": "M IH1 S HH AE2 P", "strength": "S T R EH1 NG TH", "genuine": "JH EH1 N Y UW0 IH0 N", "genuinely": "JH EH1 N Y UW0 IH0 N L IY0", "lipid": "L IH1 P IH0 D", "imam": "IH0 M AA1 M", "aux": "AO1 K S", "eczema": "EH1 K S AH0 M AH0", "whey": "W EY1", "earths": "ER1 TH S", "earthy": "ER1 TH IY0", "fey": "F EY1", "menopause": "M EH1 N AH0 P AO2 Z", "brodie": "B R OW1 D IY0", "genitalia": "JH EH2 N AH0 T EY1 L Y AH0", "barre": "B AA1 R", "heterogeneous": "HH EH2 T ER0 AH0 JH IY1 N IY0 AH0 S", "dolce": "D OW1 L CH EY0", "inexplicable": "IH2 N IH0 K S P L IH1 K AH0 B AH0 L", "doable": "D UW1 AH0 B AH0 L", "terrorists": "T EH1 R ER0 IH0 S T S", "outta": "AW1 T AH0", "shoemaker": "SH UW1 M EY2 K ER0", "atheism": "EY1 TH IY0 IH2 Z AH0 M", "rainforest": "R EY1 N F AO2 R AH0 S T", "bae": "B EY1", "ow": "AW1", "misogyny": "M IH0 S AA1 JH AH0 N IY0", "coli": "K OW1 L AY0", "hehe": "HH IY1 HH IY0", "governmental": "G AH2 V ER0 M EH1 N T AH0 L"}
 TWINS = (("isation", "ization"), ("is(e|ed|es|er|ers|ing|able)$", r"iz\1"), ("ys(e|ed|er|ers|ing)$", r"yz\1"), ("our", "or"), ("tre(s|d|)$", r"ter\1"), ("bre$", "ber"), ("ence(s|less|)$", r"ense\1"), ("ll(ed|ing|or|ors|er|ers|ery)$", r"l\1"), ("ogramme", "ogram"), ("mould", "mold"), ("sceptic", "skeptic"), ("artefact", "artifact"), ("geing$", "ging"), ("ilful", "illful"), ("lment", "llment"), ("^paed", "ped"), ("haem", "hem"), ("oeuvre", "euver"), ("sulph", "sulf"), ("yogh", "yog"), ("pyjama", "pajama"), ("jewellery", "jewelry"), ("plough", "plow"), ("cheque", "check"), ("grey", "gray"), ("orthopaed", "orthoped"), ("encyclopaed", "encycloped"), ("oestr", "estr"), ("foet", "fet"), ("moustache", "mustache"), ("enrol$", "enroll"))
 STRANGERS = set("abour beltre bourges bourton castres chambre courbet courtin douro floury fourie lettre lettres mise mouret nour noura novembre ouran outre pilled sence sobre tilled toure votre youre".split())
+if uk.MODE:
+    SPELLS |= dict(r="R", o="W+AH W+AA W+OG W+AY W", u=SPELLS["u"] + " Y+AO")
 SPELLS = {c: {tuple(x.split("+")) for x in s.split()} for c, s in SPELLS.items()}
 
 
@@ -57,7 +60,7 @@ def cost(c, sounds, before):
     if not s:
         return -8 if c == "y" and not before else 0
     if c in VOWELS and len(s) == 1 and s[0] in VOICED:
-        return -2 if s[0] in ("XR", "ER") and c != "o" else 0
+        return -2 if s[0] in ("XR", "ER") and c != "o" and not uk.MODE else 0
     if s in SPELLS[c]:
         return 0
     if c in "lmn" and s[0] == "AX" and s[1:] in SPELLS[c]:
@@ -138,7 +141,8 @@ def hang(w, sounds, prob, total):
     if path is None:
         return None
     it = iter(path)
-    return near(w, [() if c == "'" else next(it) for c in w])
+    path = near(w, [() if c == "'" else next(it) for c in w])
+    return uk.settled(w, path) if uk.MODE else path
 
 
 def learn_table(pairs, rounds=5):
@@ -184,6 +188,8 @@ def twin(w, known):
 def written():
     """Words that CMUdict lacks or has wrong: written by hand in `data/added.txt`, and settled by two blind AI models in `data/heard.txt`,
     or read alike by our own small net and both models in `data/net.txt`."""
+    if uk.MODE:
+        return uk.rows(DATA / "uk" / "added.txt")
     return {w: [sounds.split()] for name in ("net.txt", "heard.txt", "added.txt") for w, sounds in (line.split(" ", 1) for line in (DATA / name).read_text(encoding="utf-8").splitlines())}
 
 
@@ -215,8 +221,8 @@ def listed(w, prons):
 
 
 def chosen(w, prons):
-    """The listed pronunciation, except that 'caught' and 'bought' take the same vowel as 'taught' and 'thought' where both accents are given."""
-    if re.search("au|aw|ough|al[klt]|o(ff|ss|ng|st|th|g)", w):
+    """The listed pronunciation, except that in American 'caught' and 'bought' take the same vowel as 'taught' and 'thought' where both accents are given."""
+    if not uk.MODE and re.search("au|aw|ough|al[klt]|o(ff|ss|ng|st|th|g)", w):
         same = [p for p in prons if [x.replace("AO", "AA") for x in p] == [x.replace("AO", "AA") for x in prons[0]]]
         prons = sorted(same, key=lambda p: -sum(x.startswith("AO") for x in p)) + prons
     return listed(w, prons)
@@ -235,19 +241,34 @@ def hang_all(job):
 def load():
     """The words, with weak vowels written the way learner dictionaries do."""
     first, every, freq, table = stored()
+    if uk.MODE:
+        return first, every, freq, table
     if ipa.MODE:
         return *ipa.readied(first, every), freq, table
     return {w: ipa.smooth(w, p) for w, p in first.items()}, {w: [ipa.smooth(w, p) for p in ps] for w, ps in every.items()}, freq, table
+
+
+def british():
+    """Britfone without the words whose stress moves, plus the regular forms it lacks."""
+    known, unsure = uk.dictionary(DATA)
+    out = {w: ps for w, ps in known.items() if w not in unsure}
+    more = [w for w in top_n_list("en", 100000) if re.fullmatch("[a-z]+('s)?", w)] + [w + "'s" for w in out if w.isalpha()]
+    two_way = {p.stem for p in (DATA / "homographs" / "data" / "train").glob("*.tsv")}
+    for w in more:
+        if w not in known and (found := uk.derived(w, out)) and found[0] not in two_way:
+            out[w] = found[1]
+    return out
 
 
 def stored():
     """Words from commonest to rarest: how to read each, every accepted reading, how common it is, and the letter table."""
     if CACHE.exists():
         return pickle.loads(CACHE.read_bytes())
-    known = dictionary()
-    entries = {w: ps for w, ps in (known | added(known)).items() if re.fullmatch("[a-z]+('[a-z]+)?", w) and len(w) <= 30}
-    entries |= {w: [p.split()] for w, p in REPAIRED.items()} | written()
-    entries |= possessives(entries)
+    known = british() if uk.MODE else dictionary()
+    entries = {w: ps for w, ps in (known if uk.MODE else known | added(known)).items() if re.fullmatch("[a-z]+('[a-z]+)?", w) and len(w) <= 30}
+    if not uk.MODE:
+        entries |= {w: [p.split()] for w, p in REPAIRED.items()} | written()
+        entries |= possessives(entries)
     freq = {w: word_frequency(w, "en") for w in entries}
     ranked = sorted(entries, key=lambda w: (-freq[w], w))
     lesson = [w for w in ranked if w in known][:20000]
@@ -266,7 +287,7 @@ def stored():
 
 def odd(w, path):
     """Abbreviations and the like, where a letter would have to carry a sound it cannot spell."""
-    return any(c != "'" and cost(c, s, w[:i]) < -5 for i, (c, s) in enumerate(zip(w, path)))
+    return any(c != "'" and not (uk.MODE and c == "r" and s == ("AX",)) and cost(c, s, w[:i]) < -5 for i, (c, s) in enumerate(zip(w, path)))
 
 
 def initials(w, path):

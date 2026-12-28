@@ -16,6 +16,7 @@ import sys
 import time
 
 import ipa
+import uk
 from homographs import AMBIGUOUS
 from marks import looks
 from wordfreq import top_n_list
@@ -167,7 +168,7 @@ def patch(rules, words, first, same):
             if c == "'" or same(c, want, got):
                 continue
             look = looks(c, want)
-            size = next((n for n in range(max(i + 1, 4), len(w) + 1) if (ipa.MODE or look[0] != "strong" or n == len(w) or len(begins(w[:n])) >= ALIKE) and all(looks(c, first[x][i]) == look for x in begins(w[:n]))), None)
+            size = next((n for n in range(max(i + 1, 4), len(w) + 1) if (ipa.MODE or uk.MODE or look[0] != "strong" or n == len(w) or len(begins(w[:n])) >= ALIKE) and all(looks(c, first[x][i]) == look for x in begins(w[:n]))), None)
             key = (c, "#" + w[:i], w[i + 1 : size] if size else w[i + 1 :] + "#")
             if key not in done:
                 done.add(key)
@@ -216,6 +217,9 @@ def by_heart(first, freq):
     ranked, by_hand = [w for w in first if w not in AMBIGUOUS and not initials(w, first[w])], written()
     known = [w for n, w in enumerate(ranked) if n < KNOWN or n < TRICKY and tricky(w, first[w]) or w in by_hand]
     skip = ABBREVIATED | EITHER | TWO_WAY | UNSURE | set(json.load(open(OUT / "homographs.json"))["also"])
+    if uk.MODE:
+        plainest = {w for w in top_n_list("en", 60) if w not in uk.SPOKEN_R}
+        skip = skip - UNSURE | plainest | set("she we me be i'm i've i'll i'd".split())
     known = [w for w in known if w not in skip and (len(w) > 2 or w in SHORT) and (w in STRANGE or not odd(w, first[w]))]
     used = collections.Counter((c, text) for w in known for c, text in {(c, looks(c, s)[1]) for c, s in zip(w, first[w])})
     known = [w for w in known if w in STRANGE or all(used[c, looks(c, s)[1]] > 1 for c, s in zip(w, first[w]))]
@@ -238,7 +242,7 @@ def memorized(first):
 def main(mode="build"):
     began = time.time()
     first, every, freq, _ = load()
-    if ipa.MODE:
+    if ipa.MODE or uk.MODE:
         rules, known = by_heart(first, freq)
         json.dump({c: [r[:3] for r in rs] for c, rs in rules.items()}, open(OUT / "rules.json", "w"))
         json.dump(known, open(OUT / "known.json", "w"))

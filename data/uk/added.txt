@@ -1,0 +1,49 @@
+## Words Britfone lacks or that need a British reading, in Britfone's symbols.
+i'll, ˈaɪ l
+you'll, j ˈuː l
+he'll, h ˈiː l
+she'll, ʃ ˈiː l
+we'll, w ˈiː l
+they'll, ð ˈeɪ l
+i'd, ˈaɪ d
+you'd, j ˈuː d
+he'd, h ˈiː d
+we'd, w ˈiː d
+they'd, ð ˈeɪ d
+you're, j ˈɔː
+we're, w ˈɪə
+they're, ð ˈɛə
+you've, j ˈuː v
+we've, w ˈiː v
+they've, ð ˈeɪ v
+facebook, f ˈeɪ s b ˌʊ k
+youtube, j ˈuː t j ˌuː b
+website, w ˈɛ b s ˌaɪ t
+online, ˌɒ n l ˈaɪ n
+email, ˈiː m eɪ l
+smartphone, s m ˈɑː t f ˌəʊ n
+## Common words that Britfone lists with two stresses. These are the usual readings.
+into, ˈɪ n t uː
+yourself, j ɔː s ˈɛ l f
+sometimes, s ˈɐ m t ˌaɪ m z
+outside, ˌaʊ t s ˈaɪ d
+inside, ˌɪ n s ˈaɪ d
+towards, t ə w ˈɔː d z
+second, s ˈɛ k ə n d
+seconds, s ˈɛ k ə n d z
+television, t ˈɛ l ɪ v ˌɪ ʒ ə n
+adult, ˈæ d ɐ l t
+adults, ˈæ d ɐ l t s
+hello, h ə l ˈəʊ
+decade, d ˈɛ k eɪ d
+decades, d ˈɛ k eɪ d z
+nearby, n ɪə b ˈaɪ
+finance, f ˈaɪ n æ n s
+concert, k ˈɒ n s ə t
+concerts, k ˈɒ n s ə t s
+concrete, k ˈɒ ŋ k ɹ iː t
+everyday, ˈɛ v ɹ i d ˌeɪ
+## Readings we prefer to the ones Britfone lists first.
+your, j ˈɔː
+yours, j ˈɔː z
+anyone, ˈɛ n i w ˌɐ n
